@@ -567,7 +567,7 @@
     "owner": "stark-contrast",
     "author": "Stark Lab, Inc.",
     "homepage": "http://www.getstark.co",
-    "lastUpdated": "2025-09-09 16:13:42 UTC",
+    "lastUpdated": "2026-11-26 18:27:19 UTC",
     "appcast": "https://raw.githubusercontent.com/stark-contrast/stark-sketch-plugin/main/appcast.xml"
   },
   {
@@ -3231,7 +3231,7 @@
     "author": "Mattias Hemmingsson",
     "owner": "Hemmingsson",
     "name": "Sketch-Title-Case",
-    "lastUpdated": "2023-03-01 13:18:08 UTC"
+    "lastUpdated": "2026-11-24 23:02:50 UTC"
   },
   {
     "title": "Sketch Resize",
