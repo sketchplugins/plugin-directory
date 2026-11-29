@@ -7352,5 +7352,16 @@
     "homepage": "https://github.com/losnikitos/tailwind-colors-sketch-library",
     "author": "Nikita Popov",
     "lastUpdated": "2026-08-15 19:00:04 UTC"
+  },
+  {
+    "title": "Image Finder + AI",
+    "description": "Search Unsplash, Pexels and Pixabay, and generate photos or SVG vectors with AI from a text prompt or a reference image — right inside Sketch.",
+    "name": "sketch-image-finder",
+    "owner": "deniskozeev",
+    "version": "1.0.0",
+    "appcast": "https://raw.githubusercontent.com/deniskozeev/sketch-image-finder/main/.appcast.xml",
+    "homepage": "https://github.com/deniskozeev/sketch-image-finder",
+    "author": "Denis Kozeev",
+    "lastUpdated": "2026-10-28 11:33:47 UTC"
   }
 ]
