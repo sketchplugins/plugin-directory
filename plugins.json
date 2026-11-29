@@ -7291,7 +7291,7 @@
   {
     "title": "Font Changer and Replacer",
     "description": "Replace one font with another across your selection, page or entire Sketch document.",
-    "name": "Font Replacer",
+    "name": "sketch-plugin-font-replacer",
     "owner": "varundevpro",
     "appcast": "https://varundevpro.github.io/sketch-plugin-font-replacer/appcast.json",
     "homepage": "https://github.com/varundevpro/sketch-plugin-font-replacer",
