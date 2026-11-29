@@ -28,6 +28,7 @@ A list of Sketch plugins hosted at GitHub, in alphabetical order.
 - [Image Finder + Ai](https://github.com/deniskozeev/sketch-image-finder), by Denis Kozeev: Search Unsplash, Pexels and Pixabay, and generate photos or SVG vectors with AI from a text prompt or a reference image — right inside Sketch.
 - [Imvia Creative Bridge](https://github.com/xiongrubing335100-beep/imvia-downloads), by RuBing Xiong: Transfer selected images between Sketch, supported browser targets, and Photoshop through the local IMVIA Creative Bridge.
 - [Isometry](https://github.com/maxkonovalov/Isometry), by Max Konovalov: Create isometric projections from layers
+- [Layergrab — Image to Layers](https://layergrab.com/sketch-plugin), by LayerGrab: Split any image into separate, named transparent layers with AI, right in Sketch, or pull out just the object you name. Each element comes back complete, with the background filled in behind it.
 - [Merge Duplicate Symbols](https://github.com/oodesign/merge-duplicate-symbols), by oodesign: Merge symbols or styles, replacing all instances and keeping overrides.
 - [Mesh Gradients](https://github.com/oodesign/mesh-gradients), by oodesign: Create awesome mesh gradients, right inside of Sketch.
 - [Miro Plugin for Sketch](https://github.com/miroapp/sketch_plugin), by Miro: Add, share and discuss your Sketch artboards with the team in Miro. The plugin allow to sync the artboards with the boards in one click
@@ -56,6 +57,7 @@ A list of Sketch plugins hosted at GitHub, in alphabetical order.
 - [Tailwind Colors](https://github.com/losnikitos/tailwind-colors-sketch-library), by Nikita Popov: Adds the Tailwind CSS color palette as a Sketch library
 - [Theme Switcher for Light and Dark UI Components](https://github.com/whiteuistore/sketch-ui-theme-switcher), by WhiteUI.Store: Effortlessly switch between Light and Dark themes in Sketch using Symbols and Shared Styles.
 - [TinyFaces 👦🏼👨🏾👩🏻](https://github.com/maximedegreve/tinyfaces-sketch-plugin), by Maxime De Greve: Fill content with random avatars & data
+- [Transglot](https://github.com/transglot/sketch-plugin), by Transglot: Push selected Sketch text layers to a translation project, draft with AI, and apply translated copy to your design.
 - [Turkish Data](https://github.com/ozgurgunes/Sketch-Turkish-Data), by Özgür Güneş: Turkish data supplier plugin.
 - [Typograf](https://github.com/deniskozeev/sketch-typograf-plugin), by Denis Kozeev: Sketch plugin that applies proper typography (smart quotes, dashes, non-breaking spaces) to text layers. Supports Russian and English.
 - [UI Color Palette /one・wcag Color Palette Manager for Apps & Websites](https://uicp.ylb.lt/website-download), by Aurélien Grimaud: Color Palettes that meet WCAG Guidelines and Operations
@@ -71,11 +73,13 @@ A list of Sketch plugins hosted at GitHub, in alphabetical order.
 - [Stark](http://www.getstark.co), by Stark Lab, Inc.: Ensure your design is accessible and high contrast for every type of color blindness.
 - [Sketch Title Case](https://github.com/hemmingsson/sketch-title-case), by Mattias Hemmingsson: Sketch Plugin to make text Title Case
 - [UI Color Palette /one・wcag Color Palette Manager for Apps & Websites](https://uicp.ylb.lt/website-download), by Aurélien Grimaud: Color Palettes that meet WCAG Guidelines and Operations
+- [Layergrab — Image to Layers](https://layergrab.com/sketch-plugin), by LayerGrab: Split any image into separate, named transparent layers with AI, right in Sketch, or pull out just the object you name. Each element comes back complete, with the background filled in behind it.
 - [Gun & Ammo Data](https://github.com/gunsnprices/sketch-gunsnprices), by GunsNPrices: Data sources with real firearm models, product titles, gun prices, calibers, ammo boxes and cost per round from the GunsNPrices catalog of US gun stores, plus a command that normalizes caliber names. Works offline.
 - [Merge Duplicate Symbols](https://github.com/oodesign/merge-duplicate-symbols), by oodesign: Merge symbols or styles, replacing all instances and keeping overrides.
 - [App Icons Finder](https://www.uwarp.design/logo-hunter), by Uwarp: Search the App Store and insert official app icons as PNG.
 - [Frontify Plugin](https://github.com/Frontify/sketch), by Frontify: Connecting your brand and design worlds
 - [Isometry](https://github.com/maxkonovalov/Isometry), by Max Konovalov: Create isometric projections from layers
+- [Transglot](https://github.com/transglot/sketch-plugin), by Transglot: Push selected Sketch text layers to a translation project, draft with AI, and apply translated copy to your design.
 - [Image Finder + Ai](https://github.com/deniskozeev/sketch-image-finder), by Denis Kozeev: Search Unsplash, Pexels and Pixabay, and generate photos or SVG vectors with AI from a text prompt or a reference image — right inside Sketch.
 - [picasso](https://github.com/wuba/Picasso), by huangwencun: Picasso是58同城推出的一款sketch生成代码插件，可将sketch设计稿自动解析成还原精准，可用度高的前端代码
 - [🧭 Component Browser](https://github.com/funk4d/Component-Browser-Sketch-Plugin), by Dmytro Shevchuk: Find and insert components from your Sketch document and enabled libraries.
