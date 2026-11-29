@@ -7342,5 +7342,15 @@
     "homepage": "https://github.com/deniskozeev/sketch-typograf-plugin",
     "author": "Denis Kozeev",
     "lastUpdated": "2026-08-13 12:36:31 UTC"
+  },
+  {
+    "title": "Tailwind Colors",
+    "description": "Adds the Tailwind CSS color palette as a Sketch library",
+    "name": "tailwind-colors-sketch-library",
+    "owner": "losnikitos",
+    "appcast": "https://raw.githubusercontent.com/losnikitos/tailwind-colors-sketch-library/main/.appcast.xml",
+    "homepage": "https://github.com/losnikitos/tailwind-colors-sketch-library",
+    "author": "Nikita Popov",
+    "lastUpdated": "2026-08-15 19:00:04 UTC"
   }
 ]
