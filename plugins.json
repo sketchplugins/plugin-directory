@@ -7332,5 +7332,15 @@
     "version": "1.0.0",
     "appcast": "https://github.com/sherotree/sketch-app-icons/releases/latest/download/appcast.json",
     "lastUpdated": "2026-11-04 15:21:57 UTC"
+  },
+  {
+    "title": "Typograf",
+    "description": "Sketch plugin that applies proper typography (smart quotes, dashes, non-breaking spaces) to text layers. Supports Russian and English.",
+    "name": "sketch-typograf-plugin",
+    "owner": "deniskozeev",
+    "appcast": "https://raw.githubusercontent.com/deniskozeev/sketch-typograf-plugin/main/.appcast.xml",
+    "homepage": "https://github.com/deniskozeev/sketch-typograf-plugin",
+    "author": "Denis Kozeev",
+    "lastUpdated": "2026-08-13 12:36:31 UTC"
   }
 ]
