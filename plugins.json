@@ -75,15 +75,6 @@
     "lastUpdated": "2024-05-07 18:44:00 UTC"
   },
   {
-    "title": "iOS2Sketch",
-    "description": "Import App Screens to Sketch",
-    "author": "DesignCodeApp",
-    "homepage": "https://www.design-code.app/docs",
-    "appcast": "https://www.design-code.app/download/appcast.xml",
-    "name": "iOS2Sketch",
-    "lastUpdated": "2022-10-24 08:05:00 UTC"
-  },
-  {
     "title": "Beatflyer Lite",
     "description": "Animate your artboards in a few clicks with a lite and free version of Beatflyer.",
     "author": "Christian Giordano",
@@ -430,7 +421,7 @@
     "author": "Indigo Studio",
     "owner": "indigostudio",
     "name": "indigo-sketch-plugin",
-    "homepage": "https://indigo.infragistics.com/sketch-home",
+    "homepage": "https://github.com/indigostudio/indigo-sketch-plugin",
     "lastUpdated": "2017-11-16 13:42:15 UTC"
   },
   {
@@ -581,16 +572,6 @@
     "homepage": "http://www.getstark.co",
     "lastUpdated": "2026-11-26 18:27:19 UTC",
     "appcast": "https://raw.githubusercontent.com/stark-contrast/stark-sketch-plugin/main/appcast.xml"
-  },
-  {
-    "description": "Design for all. The most comprehensive free accessibility testing tool for inclusive design!",
-    "name": "AdeeApp-Sketch-Plugin",
-    "title": "AdeeApp Sketch Plugin",
-    "owner": "samine Hadadi",
-    "author": "AdeeApp.com",
-    "homepage": "https://www.adeeapp.com/",
-    "lastUpdated": "2021-02-01 00:00:00 UTC",
-    "appcast": "https://deetasker.com/adeerelease/publish/sketch/adeeapp-sketch-plugin-appcast.xml"
   },
   {
     "description": "Document your design system using beautifully simple styleguides synced with Sketch and code 💎 💻",
@@ -841,7 +822,7 @@
     "owner": "rodi01",
     "author": "Rodrigo Soares",
     "appcast": "https://raw.githubusercontent.com/rodi01/RenameIt/master/.appcast.xml",
-    "homepage": "http://rodi01.github.io/RenameIt/",
+    "homepage": "https://github.com/rodi01/RenameIt",
     "lastUpdated": "2021-05-07 09:16:03 UTC"
   },
   {
@@ -974,14 +955,6 @@
     "title": "Set Line Height",
     "name": "Sketch-Set-Line-Height-Plugin",
     "lastUpdated": "2020-10-30 13:28:54 UTC"
-  },
-  {
-    "description": "Sketch.app plugin for swapping fill and border colors.",
-    "owner": "nathco",
-    "author": "Nathan Rutzky",
-    "title": "Swap Fill & Border",
-    "name": "Swap-Fill-Border",
-    "lastUpdated": "2017-09-28 14:11:52 UTC"
   },
   {
     "description": "Generate a visual style sheet with all colors and text styles that you are using in Sketch.",
@@ -1272,7 +1245,7 @@
     "title": "Marketch",
     "author": "tudou527",
     "owner": "tudou527",
-    "homepage": "http://tudou527.github.io/marketch/",
+    "homepage": "https://github.com/tudou527/marketch",
     "lastUpdated": "2018-12-10 03:42:55 UTC"
   },
   {
@@ -1529,14 +1502,6 @@
     "lastUpdated": "2021-03-27 21:23:35 UTC"
   },
   {
-    "description": "Add Mouse Pointers to Sketch.",
-    "name": "sketch-mouse-pointers",
-    "title": "Sketch Mouse Pointers",
-    "author": "Stuart Romanek",
-    "owner": "stuartromanek",
-    "lastUpdated": "2018-05-26 16:12:24 UTC"
-  },
-  {
     "description": "Sketch Plugin to clean up SF UI fonts character spacing & normalize text & display variants.",
     "name": "cleanupsfui",
     "title": "Clean Up SF UI Type",
@@ -1648,14 +1613,6 @@
     "author": "Tomoki Yamashita",
     "owner": "tomorrowkey",
     "lastUpdated": "2015-09-19 06:14:09 UTC"
-  },
-  {
-    "description": "Displays colors as preconfigure Sass variables for Sketch.",
-    "name": "Sketch-Sass-Colors",
-    "title": "Sass Colors",
-    "author": "Arshad Chummun",
-    "owner": "arshad",
-    "lastUpdated": "2016-12-15 06:47:20 UTC"
   },
   {
     "description": "Toggle Visibility of 'NoPrint' layers in Sketch",
@@ -2110,22 +2067,6 @@
     "title": "ScreenFork"
   },
   {
-    "description": "Adjusts font, character spacing, line height for labels using San Francisco font.",
-    "name": "Sketch-SFUI-Font-Fixer",
-    "title": "San Francisco UI Font Fixer",
-    "owner": "Elethom",
-    "author": "Elethom Hunter",
-    "lastUpdated": "2016-06-06 09:39:53 UTC"
-  },
-  {
-    "description": "Remove path prefix for symbol instances.",
-    "name": "Sketch-PathPrefixRemover",
-    "title": "Path Prefix Remover",
-    "owner": "Elethom",
-    "author": "Elethom Hunter",
-    "lastUpdated": "2016-06-06 09:48:19 UTC"
-  },
-  {
     "description": "A Plugin to update your WakaTime stats automatically from Sketch.",
     "title": "Sketch Wakatime",
     "name": "sketch-wakatime",
@@ -2195,22 +2136,6 @@
     "owner": "andrewdbass",
     "author": "Andrew Bass",
     "lastUpdated": "2016-07-06 03:51:25 UTC"
-  },
-  {
-    "description": "Personal fun project - turn your mocks into VR",
-    "name": "Sketch-to-VR",
-    "title": "Sketch to VR",
-    "owner": "auxdesigner",
-    "author": "Liu Liu",
-    "lastUpdated": "2017-04-17 03:49:52 UTC"
-  },
-  {
-    "description": "Sketch.app plugin for showing zoom notifications",
-    "name": "Zoom-Alert",
-    "title": "Zoom Alert",
-    "owner": "nathco",
-    "author": "Nathan Rutzky",
-    "lastUpdated": "2016-09-12 04:36:10 UTC"
   },
   {
     "description": "Sketch 3 Plugin that makes a SpriteSheets to export or use",
@@ -2775,14 +2700,6 @@
     "lastUpdated": "2017-02-27 09:09:21 UTC"
   },
   {
-    "description": "Quickly generate Guides for a selected element in Sketch",
-    "name": "Sketch-Guides",
-    "title": "Sketch Guides",
-    "owner": "pratikjshah",
-    "author": "Pratik Shah",
-    "lastUpdated": "2020-03-09 10:13:30 UTC"
-  },
-  {
     "description": "Sketch plugin for create squircle shapes.",
     "name": "Egmont-plugin",
     "title": "Egmont Plugin",
@@ -2918,14 +2835,6 @@
     "owner": "De-La-Vega",
     "name": "BootstrapGrid",
     "lastUpdated": "2018-10-29 16:19:21 UTC"
-  },
-  {
-    "title": "Texts Translate",
-    "description": "Manage Sketch texts in multiple locales.",
-    "author": "Santi",
-    "owner": "laresgoiti",
-    "name": "texts_translate",
-    "lastUpdated": "2017-10-20 10:30:55 UTC"
   },
   {
     "title": "Sketch Arrange Artboards",
@@ -3218,14 +3127,6 @@
     "owner": "awkward",
     "name": "sketch-palette-generator",
     "lastUpdated": "2018-04-06 12:27:24 UTC"
-  },
-  {
-    "title": "Avocode Sketch Plugin",
-    "description": "Sync Sketch designs to Avocode.",
-    "author": "Avocode Inc.",
-    "homepage": "https://avocode.com/download?origin=sketch",
-    "changelog": "https://avocode.com/changelog",
-    "lastUpdated": "2020-06-30 00:00:00 UTC"
   },
   {
     "title": "Squash",
@@ -3753,16 +3654,6 @@
     "owner": "oodesign",
     "name": "icon-tools",
     "lastUpdated": "2019-04-12 06:59:46 UTC"
-  },
-  {
-    "title": "SVGO Export",
-    "description": "Uses SVGO to compress exported SVG assets",
-    "name": "sketch-plugin-svgo-unique-id",
-    "owner": "josephmcasey",
-    "appcast": "https://raw.githubusercontent.com/josephmcasey/sketch-plugin-svgo-unique-id/master/.appcast.xml",
-    "homepage": "https://github.com/josephmcasey/sketch-plugin-svgo-unique-id",
-    "author": "Joseph Casey",
-    "lastUpdated": "2018-04-12 20:52:27 UTC"
   },
   {
     "title": "Browser Preview",
@@ -4601,16 +4492,6 @@
     "lastUpdated": "2023-10-31 07:02:53 UTC"
   },
   {
-    "description": "Select multiple layers/groups/artboards and rename all of them on the go.",
-    "name": "Renamer",
-    "title": "Renamer",
-    "owner": "Webkul",
-    "author": "Webkul, Nitish Khagwal",
-    "homepage": "https://github.com/webkul/renamer",
-    "appcast": "https://raw.githubusercontent.com/webkul/renamer/master/appcast.xml",
-    "lastUpdated": "2018-12-11 18:23:15 UTC"
-  },
-  {
     "description": "Coolest handpicked Gradient Palette for super amazing stuff",
     "name": "CoolHue",
     "title": "CoolHue",
@@ -4956,13 +4837,6 @@
     "homepage": "https://cloud.indigo.design/resources",
     "appcast": "https://download.infragistics.com/products/Infragistics/Indigo.Design/9EB45F5BB4B3442F8B4CECB3EB403063/appcast.xml",
     "lastUpdated": "2019-06-27 15:57:00 UTC"
-  },
-  {
-    "description": "Use your Airtable data in your Sketch symbols",
-    "title": "Airtabledata",
-    "author": "Rutger Willems",
-    "homepage": "https://sketchairtabledataplugin.com/",
-    "lastUpdated": "2019-03-08 12:00:00 UTC"
   },
   {
     "title": "color-swatcher",
@@ -5464,14 +5338,6 @@
     "lastUpdated": "2023-01-04 04:24:07 UTC"
   },
   {
-    "title": "Sketch Manager Plugin",
-    "description": "The easiest way to manager your Symbols, Text styles and Layer styles.",
-    "author": "Sketch Manager",
-    "homepage": "https://www.sketchmanager.com",
-    "appcast": "https://releases.sketchmanager.com/appcast-production.xml",
-    "lastUpdated": "2019-05-27 14:58:00 UTC"
-  },
-  {
     "title": "Check Contrast",
     "description": "Allows you to select layers in Sketch and get realtime feedback about the contrast ratio",
     "name": "check-contrast",
@@ -5683,15 +5549,6 @@
     "appcast": "https://raw.githubusercontent.com/griffin-stewie/PluginsList/master/.appcast.xml",
     "homepage": "https://github.com/griffin-stewie/PluginsList",
     "lastUpdated": "2023-03-05 19:09:54 UTC"
-  },
-  {
-    "title": "Tin Drum",
-    "description": "",
-    "name": "tin-drum",
-    "owner": "VitskyDs",
-    "appcast": "https://raw.githubusercontent.com/VitskyDs/tin-drum/master/.appcast.xml",
-    "homepage": "https://github.com/VitskyDs/tin-drum",
-    "lastUpdated": "2019-11-01 14:12:30 UTC"
   },
   {
     "title": "Cloudinary Plugin",
@@ -6030,7 +5887,7 @@
     "name": "sketch-dark-mode",
     "owner": "eddiesigner",
     "appcast": "https://raw.githubusercontent.com/eddiesigner/sketch-dark-mode/master/.appcast.xml",
-    "homepage": "https://sketch-dark-mode.eduardogomez.io",
+    "homepage": "https://github.com/eddiesigner/sketch-dark-mode",
     "author": "Eduardo Gómez",
     "lastUpdated": "2023-03-02 20:16:33 UTC"
   },
@@ -6405,16 +6262,6 @@
     "lastUpdated": "2023-01-06 09:45:52 UTC"
   },
   {
-    "title": "babelfish",
-    "description": "babelfish plugin",
-    "name": "babelfish-sketch-plugin",
-    "owner": "SpaceBank",
-    "appcast": "https://raw.githubusercontent.com/SpaceBank/babelfish-sketch-plugin/master/.appcast.xml",
-    "homepage": "https://github.com/SpaceBank/babelfish-sketch-plugin",
-    "author": "BilousAlexandr",
-    "lastUpdated": "2020-12-30 12:56:12 UTC"
-  },
-  {
     "title": "🍳Pan",
     "description": "用平底锅才是王者",
     "name": "pan",
@@ -6533,13 +6380,14 @@
     "lastUpdated": "2023-01-06 14:15:45 UTC"
   },
   {
-    "name": "FreeFlow",
+    "name": "FreeFlow-Sketch-Plugin",
     "title": "FreeFlow",
     "description": "Speed up common tasks and boost your productivity.",
     "author": "Francesco Bertocci",
-    "homepage": "http://free-flow.co/",
+    "homepage": "https://github.com/fbmore/FreeFlow-Sketch-Plugin",
     "lastUpdated": "2021-04-30 10:00:00 UTC",
-    "appcast": "https://github.com/fbmore/FreeFlow-Sketch-Plugin/blob/master/appcast.xml"
+    "appcast": "https://github.com/fbmore/FreeFlow-Sketch-Plugin/blob/master/appcast.xml",
+    "owner": "fbmore"
   },
   {
     "title": "sketch-json",
@@ -7093,15 +6941,6 @@
     "lastUpdated": "2023-01-01 19:30:00 UTC"
   },
   {
-    "title": "sketch-parser-plugn",
-    "description": "Sketch设计稿数据解析",
-    "name": "schema-sketch-parser",
-    "owner": "Dilomen",
-    "appcast": "https://raw.githubusercontent.com/Dilomen/schema-sketch-parser/master/.appcast.xml",
-    "homepage": "https://github.com/Dilomen/schema-sketch-parser",
-    "author": "dilomen"
-  },
-  {
     "title": "CreatoCode",
     "name": "CreatoCode",
     "description": "Easily convert design drafts into code, streamline the development process, and seamlessly connect your creativity with reality.",
@@ -7146,16 +6985,6 @@
     "homepage": "https://github.com/mogin-net/svgo-for-elements",
     "author": "Pt. Mogin Technology Terpadu",
     "lastUpdated": "2025-03-16 17:52:14 UTC"
-  },
-  {
-    "title": "UXarts: Screenshot to Design Component",
-    "description": "Use AI to detect and convert screenshots into editable Sketch layers.",
-    "name": "UXarts: Screenshot to Design Component",
-    "owner": "Uxarts",
-    "appcast": "https://raw.githubusercontent.com/qyxghcl007/UXarts-Screenshot-to-Design-Component/main/appcast.xml",
-    "homepage": "https://github.com/qyxghcl007/UXarts-Screenshot-to-Design-Component",
-    "author": "Uxarts",
-    "lastUpdated": "2025-05-30 06:14:45 UTC"
   },
   {
     "title": "Ephoto Dam",
