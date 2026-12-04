@@ -7229,5 +7229,17 @@
     "author": "Transglot",
     "authorEmail": "hello@transglot.ai",
     "lastUpdated": "2026-10-30 13:35:51 UTC"
+  },
+  {
+    "title": "Local AI Pins",
+    "description": "Zero-dependency, zero-layer local feedback pins for Sketch with sidecar JSON persistence, native canvas pin overlays, Figma-style inline comment popovers, embedded review drawer, and offline Sketch MCP integration.",
+    "author": "Sketch Local Pins Contributors",
+    "owner": "thomaszdxsn",
+    "name": "sketch-local-pins",
+    "homepage": "https://github.com/thomaszdxsn/sketch-local-pins",
+    "identifier": "org.sketchlocalpins.plugin",
+    "version": "0.5.0",
+    "appcast": "https://github.com/thomaszdxsn/sketch-local-pins/releases/latest/download/appcast.json",
+    "lastUpdated": "2026-12-04 05:15:06 UTC"
   }
 ]
