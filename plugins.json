@@ -9,7 +9,7 @@
     "description": "Transfer selected images between Sketch, supported browser targets, and Photoshop through the local IMVIA Creative Bridge.",
     "author": "RuBing Xiong",
     "owner": "xiongrubing335100-beep",
-    "lastUpdated": "2026-08-06 03:24:35 UTC"
+    "lastUpdated": "2026-11-11 08:55:17 UTC"
   },
   {
     "appcast": "https://glyphpalette.com/appcast.json",
@@ -6385,7 +6385,7 @@
     "description": "Speed up common tasks and boost your productivity.",
     "author": "Francesco Bertocci",
     "homepage": "https://github.com/fbmore/FreeFlow-Sketch-Plugin",
-    "lastUpdated": "2021-04-30 10:00:00 UTC",
+    "lastUpdated": "2021-04-30 19:26:35 UTC",
     "appcast": "https://github.com/fbmore/FreeFlow-Sketch-Plugin/blob/master/appcast.xml",
     "owner": "fbmore"
   },
@@ -7004,7 +7004,7 @@
     "author": "Aurélien Grimaud",
     "homepage": "https://uicp.ylb.lt/website-download",
     "version": "5.3.0",
-    "lastUpdated": "2026-11-15 22:11:27 UTC",
+    "lastUpdated": "2026-12-01 05:50:40 UTC",
     "appcast": "https://raw.githubusercontent.com/a-ng-d/sketch-ui-color-palette/refs/heads/dev/appcast.json",
     "icon": "https://raw.githubusercontent.com/a-ng-d/sketch-ui-color-palette/refs/heads/dev/assets/uicp_icon.png"
   },
@@ -7044,7 +7044,7 @@
     "identifier": "com.funkyplugins.componentbrowser",
     "version": "2.0",
     "appcast": "https://raw.githubusercontent.com/funk4d/Component-Browser-Sketch-Plugin/main/appcast.json",
-    "lastUpdated": "2026-10-17 17:34:42 UTC",
+    "lastUpdated": "2026-10-20 13:26:12 UTC",
     "icon": "https://raw.githubusercontent.com/funk4d/Component-Browser-Sketch-Plugin/main/github/component-browser-icon.png"
   },
   {
@@ -7137,7 +7137,7 @@
     "appcast": "https://varundevpro.github.io/sketch-plugin-font-replacer/appcast.json",
     "homepage": "https://github.com/varundevpro/sketch-plugin-font-replacer",
     "author": "varundevpro",
-    "lastUpdated": "2026-09-25 13:56:01 UTC"
+    "lastUpdated": "2026-09-25 08:11:42 UTC"
   },
   {
     "title": "Sketch to Icon Composer",
@@ -7160,7 +7160,7 @@
     "identifier": "design.uwarp.sketch.app-icons",
     "version": "1.0.0",
     "appcast": "https://github.com/sherotree/sketch-app-icons/releases/latest/download/appcast.json",
-    "lastUpdated": "2026-11-04 15:21:57 UTC"
+    "lastUpdated": "2026-11-04 15:22:35 UTC"
   },
   {
     "title": "Typograf",
@@ -7203,7 +7203,7 @@
     "homepage": "https://github.com/gunsnprices/sketch-gunsnprices",
     "author": "GunsNPrices",
     "authorEmail": "app@gunsnprices.com",
-    "lastUpdated": "2026-11-10 12:00:00 UTC"
+    "lastUpdated": "2026-11-10 12:15:17 UTC"
   },
   {
     "name": "layergrab-plugins",
@@ -7216,7 +7216,7 @@
     "version": "1.1.0",
     "appcast": "https://layergrab.com/sketch/appcast.json",
     "icon": "https://layergrab.com/brand/icon-512.png",
-    "lastUpdated": "2026-11-13 03:21:58 UTC"
+    "lastUpdated": "2026-11-25 12:38:50 UTC"
   },
   {
     "appcast": "https://raw.githubusercontent.com/transglot/sketch-plugin/main/appcast.json",
@@ -7228,6 +7228,6 @@
     "description": "Push selected Sketch text layers to a translation project, draft with AI, and apply translated copy to your design.",
     "author": "Transglot",
     "authorEmail": "hello@transglot.ai",
-    "lastUpdated": "2026-10-30 13:35:51 UTC"
+    "lastUpdated": "2026-10-30 13:41:20 UTC"
   }
 ]
