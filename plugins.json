@@ -1,5 +1,16 @@
 [
   {
+  "identifier": "com.imagetolayers.sketch",
+  "appcast": "https://www.imagetolayers.com/sketch-plugin/appcast.json",
+  "homepage": "https://www.imagetolayers.com/sketch-plugin",
+  "version": "1.0.0",
+  "title": "Image to Layers AI",
+  "name": "image-to-layers-sketch",
+  "description": "Separate any selected Sketch layer into independent transparent layers and run AI generative layer edits directly in Sketch.",
+  "author": "Image to Layers",
+  "lastUpdated": "2026-12-06 18:45:00 UTC"
+},
+  {
     "identifier": "com.imvia.creative-bridge.sketch",
     "appcast": "https://xiongrubing335100-beep.github.io/imvia-downloads/update/sketch.json",
     "homepage": "https://github.com/xiongrubing335100-beep/imvia-downloads",
