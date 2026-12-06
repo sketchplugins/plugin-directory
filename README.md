@@ -68,10 +68,11 @@ A list of Sketch plugins hosted at GitHub, in alphabetical order.
 
 ## Sorted by last update (newest on top)
 
-- [Stark](http://www.getstark.co), by Stark Lab, Inc.: Ensure your design is accessible and high contrast for every type of color blindness.
-- [Sketch Title Case](https://github.com/hemmingsson/sketch-title-case), by Mattias Hemmingsson: Sketch Plugin to make text Title Case
 - [UI Color Palette /one・wcag Color Palette Manager for Apps & Websites](https://uicp.ylb.lt/website-download), by Aurélien Grimaud: Color Palettes that meet WCAG Guidelines and Operations
+- [Stark](http://www.getstark.co), by Stark Lab, Inc.: Ensure your design is accessible and high contrast for every type of color blindness.
 - [Layergrab — Image to Layers](https://layergrab.com/sketch-plugin), by LayerGrab: Split any image into separate, named transparent layers with AI, right in Sketch, or pull out just the object you name. Each element comes back complete, with the background filled in behind it.
+- [Sketch Title Case](https://github.com/hemmingsson/sketch-title-case), by Mattias Hemmingsson: Sketch Plugin to make text Title Case
+- [Imvia Creative Bridge](https://github.com/xiongrubing335100-beep/imvia-downloads), by RuBing Xiong: Transfer selected images between Sketch, supported browser targets, and Photoshop through the local IMVIA Creative Bridge.
 - [Gun & Ammo Data](https://github.com/gunsnprices/sketch-gunsnprices), by GunsNPrices: Data sources with real firearm models, product titles, gun prices, calibers, ammo boxes and cost per round from the GunsNPrices catalog of US gun stores, plus a command that normalizes caliber names. Works offline.
 - [Merge Duplicate Symbols](https://github.com/oodesign/merge-duplicate-symbols), by oodesign: Merge symbols or styles, replacing all instances and keeping overrides.
 - [App Icons Finder](https://www.uwarp.design/logo-hunter), by Uwarp: Search the App Store and insert official app icons as PNG.
@@ -85,7 +86,6 @@ A list of Sketch plugins hosted at GitHub, in alphabetical order.
 - [Font Changer and Replacer](https://github.com/varundevpro/sketch-plugin-font-replacer), by varundevpro: Replace one font with another across your selection, page or entire Sketch document.
 - [Tailwind Colors](https://github.com/losnikitos/tailwind-colors-sketch-library), by Nikita Popov: Adds the Tailwind CSS color palette as a Sketch library
 - [Typograf](https://github.com/deniskozeev/sketch-typograf-plugin), by Denis Kozeev: Sketch plugin that applies proper typography (smart quotes, dashes, non-breaking spaces) to text layers. Supports Russian and English.
-- [Imvia Creative Bridge](https://github.com/xiongrubing335100-beep/imvia-downloads), by RuBing Xiong: Transfer selected images between Sketch, supported browser targets, and Photoshop through the local IMVIA Creative Bridge.
 - [Crowdin for Sketch](https://github.com/crowdin/sketch-crowdin), by Crowdin: Localize the UI before programming starts. Translate and preview any design with ease
 - [IconFlower](https://medium.com/sketch-app-sources/sketch-app-plugin-iconflower-8fc84eef53d6), by Avadh: Arrange icons, images and shapes in Phyllotaxis ( leaf arrangement) patterns. Leaf arrangement pattern in a sunflower, for example.
 - [Turkish Data](https://github.com/ozgurgunes/Sketch-Turkish-Data), by Özgür Güneş: Turkish data supplier plugin.
