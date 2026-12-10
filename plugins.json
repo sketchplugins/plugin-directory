@@ -7240,6 +7240,7 @@
     "homepage": "https://mambo3d.app",
     "version": "1.0.0",
     "appcast": "https://mambo3d.app/sketch/appcast.json",
+    "icon": "https://mambo3d.app/sketch/icon.png",
     "lastUpdated": "2026-12-10 19:10:21 UTC"
   }
 ]
