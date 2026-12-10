@@ -7229,5 +7229,17 @@
     "author": "Transglot",
     "authorEmail": "hello@transglot.ai",
     "lastUpdated": "2026-10-30 13:41:20 UTC"
+  },
+  {
+    "identifier": "app.mambo3d.sketch",
+    "title": "Mambo3D",
+    "name": "mambo3d",
+    "description": "Turn anything into a 3D object. Pick a shape, choose a material, tune colors, orientation and motion, then add it to your design as an image or save it to your Desktop.",
+    "owner": "marcellostudio",
+    "author": "marcello.design",
+    "homepage": "https://mambo3d.app",
+    "version": "1.0.0",
+    "appcast": "https://mambo3d.app/sketch/appcast.json",
+    "lastUpdated": "2026-12-10 19:10:21 UTC"
   }
 ]
