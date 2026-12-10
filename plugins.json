@@ -7237,7 +7237,7 @@
     "description": "Turn anything into a 3D object. Pick a shape, choose a material, tune colors, orientation and motion, then add it to your design as an image or save it to your Desktop.",
     "owner": "marcellostudio",
     "author": "Marcello Di Giovanni",
-    "homepage": "https://mambo3d.app",
+    "homepage": "https://mambo3d.app/sketch",
     "version": "1.0.0",
     "appcast": "https://mambo3d.app/sketch/appcast.json",
     "icon": "https://mambo3d.app/sketch/icon.png",
