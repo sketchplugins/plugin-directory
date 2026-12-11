@@ -7229,5 +7229,16 @@
     "author": "Transglot",
     "authorEmail": "hello@transglot.ai",
     "lastUpdated": "2026-10-30 13:41:20 UTC"
+  },
+  {
+    "identifier": "com.roywj.gridsorter",
+    "appcast": "https://roywj.com/tools/grid-sorter/appcast.json",
+    "homepage": "https://roywj.com/tools/grid-sorter/",
+    "version": "1.0.7",
+    "title": "Grid Sorter",
+    "name": "grid-sorter",
+    "description": "Sort objects, graphics and frames automatically as grid with custom columns and gaps.",
+    "author": "Royyan Wijaya",
+    "lastUpdated": "2026-12-11 00:00:00 UTC"
   }
 ]
