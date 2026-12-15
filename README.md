@@ -50,6 +50,7 @@ A list of Sketch plugins hosted at GitHub, in alphabetical order.
 - [Sketch to Sitely Website Builder](https://sitely.app/docs/sketch-plugin.html), by Sitely: Export Sketch artboards to Sitely Website Builder.
 - [Sketch Tailwind](https://github.com/jan-dh/sketch-tailwind), by Jan D'Hollander: Export your design to a theme-file you can use in your Tailwind Css config.
 - [Smart Truncate](https://github.com/ozgurgunes/Sketch-Smart-Truncate), by Ozgur Gunes: Truncates text in selected layers, symbol overrides or even all overrides of all instances of a symbol to given length.
+- [Soaring Symbols](https://github.com/soaring-symbols/sketch), by Anh Thang Bui: Search airlines and alliances by name or code and insert their logos, icons and tails as vector layers, with monochrome marks in any color.
 - [Stack Layout Hacks Plugin for Sketch](https://github.com/whiteuistore/stack-layout-hacks), by WhiteUI.Store: Various scripts to easily manage and change Stacks properties in the Sketch file
 - [Stark](http://www.getstark.co), by Stark Lab, Inc.: Ensure your design is accessible and high contrast for every type of color blindness.
 - [svgo for Elements](https://github.com/mogin-net/svgo-for-elements), by Pt. Mogin Technology Terpadu:
@@ -76,6 +77,7 @@ A list of Sketch plugins hosted at GitHub, in alphabetical order.
 - [Frontify Plugin](https://github.com/Frontify/sketch), by Frontify: Connecting your brand and design worlds
 - [Image to Layers Ai](https://www.imagetolayers.com/sketch-plugin), by Image to Layers: Separate any selected Sketch layer into independent transparent layers and run AI generative layer edits directly in Sketch.
 - [UI Color Palette /one・wcag Color Palette Manager for Apps & Websites](https://uicp.ylb.lt/website-download), by Aurélien Grimaud: Color Palettes that meet WCAG Guidelines and Operations
+- [Soaring Symbols](https://github.com/soaring-symbols/sketch), by Anh Thang Bui: Search airlines and alliances by name or code and insert their logos, icons and tails as vector layers, with monochrome marks in any color.
 - [Stark](http://www.getstark.co), by Stark Lab, Inc.: Ensure your design is accessible and high contrast for every type of color blindness.
 - [Sketch Title Case](https://github.com/hemmingsson/sketch-title-case), by Mattias Hemmingsson: Sketch Plugin to make text Title Case
 - [Imvia Creative Bridge](https://github.com/xiongrubing335100-beep/imvia-downloads), by RuBing Xiong: Transfer selected images between Sketch, supported browser targets, and Photoshop through the local IMVIA Creative Bridge.
