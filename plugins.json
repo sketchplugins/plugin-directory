@@ -7263,5 +7263,16 @@
     "appcast": "https://mambo3d.app/sketch/appcast.json",
     "icon": "https://mambo3d.app/sketch/icon.png",
     "lastUpdated": "2026-12-10 19:10:21 UTC"
+  },
+  {
+    "title": "Soaring Symbols",
+    "description": "Search airlines and alliances by name or code and insert their logos, icons and tails as vector layers, with monochrome marks in any color.",
+    "name": "sketch",
+    "owner": "soaring-symbols",
+    "version": "0.6.0",
+    "appcast": "https://github.com/soaring-symbols/sketch/releases/latest/download/appcast.json",
+    "homepage": "https://github.com/soaring-symbols/sketch",
+    "author": "Anh Thang Bui",
+    "lastUpdated": "2026-12-03 15:40:31 UTC"
   }
 ]
