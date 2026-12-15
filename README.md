@@ -23,6 +23,7 @@ A list of Sketch plugins hosted at GitHub, in alphabetical order.
 - [Font Changer and Replacer](https://github.com/varundevpro/sketch-plugin-font-replacer), by varundevpro: Replace one font with another across your selection, page or entire Sketch document.
 - [Frontify Plugin](https://github.com/Frontify/sketch), by Frontify: Connecting your brand and design worlds
 - [Glyph Palette](https://glyphpalette.com), by workingon.studio: Browse and insert icons from multiple libraries - Material Symbols, Lucide, Carbon, HeroIcons, Font Awesome Brands, Phosphor, and Bootstrap Icons - directly onto the canvas in Sketch.
+- [Grid Sorter](https://roywj.com/tools/grid-sorter/), by Royyan Wijaya: Sort objects, graphics and frames automatically as grid with custom columns and gaps.
 - [Gun & Ammo Data](https://github.com/gunsnprices/sketch-gunsnprices), by GunsNPrices: Data sources with real firearm models, product titles, gun prices, calibers, ammo boxes and cost per round from the GunsNPrices catalog of US gun stores, plus a command that normalizes caliber names. Works offline.
 - [IconFlower](https://medium.com/sketch-app-sources/sketch-app-plugin-iconflower-8fc84eef53d6), by Avadh: Arrange icons, images and shapes in Phyllotaxis ( leaf arrangement) patterns. Leaf arrangement pattern in a sunflower, for example.
 - [Image Finder + Ai](https://github.com/deniskozeev/sketch-image-finder), by Denis Kozeev: Search Unsplash, Pexels and Pixabay, and generate photos or SVG vectors with AI from a text prompt or a reference image — right inside Sketch.
@@ -68,6 +69,7 @@ A list of Sketch plugins hosted at GitHub, in alphabetical order.
 
 ## Sorted by last update (newest on top)
 
+- [Grid Sorter](https://roywj.com/tools/grid-sorter/), by Royyan Wijaya: Sort objects, graphics and frames automatically as grid with custom columns and gaps.
 - [Layergrab — Image to Layers](https://layergrab.com/sketch-plugin), by LayerGrab: Split any image into separate, named transparent layers with AI, right in Sketch, or pull out just the object you name. Each element comes back complete, with the background filled in behind it.
 - [Frontify Plugin](https://github.com/Frontify/sketch), by Frontify: Connecting your brand and design worlds
 - [Image to Layers Ai](https://www.imagetolayers.com/sketch-plugin), by Image to Layers: Separate any selected Sketch layer into independent transparent layers and run AI generative layer edits directly in Sketch.
