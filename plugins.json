@@ -1,5 +1,16 @@
 [
   {
+    "identifier": "com.imagetolayers.sketch",
+    "appcast": "https://www.imagetolayers.com/sketch-plugin/appcast.json",
+    "homepage": "https://www.imagetolayers.com/sketch-plugin",
+    "version": "1.0.0",
+    "title": "Image to Layers AI",
+    "name": "image-to-layers-sketch",
+    "description": "Separate any selected Sketch layer into independent transparent layers and run AI generative layer edits directly in Sketch.",
+    "author": "Image to Layers",
+    "lastUpdated": "2026-12-06 18:45:00 UTC"
+  },
+  {
     "identifier": "com.imvia.creative-bridge.sketch",
     "appcast": "https://xiongrubing335100-beep.github.io/imvia-downloads/update/sketch.json",
     "homepage": "https://github.com/xiongrubing335100-beep/imvia-downloads",
@@ -3884,7 +3895,7 @@
     "owner": "Frontify",
     "appcast": "https://raw.githubusercontent.com/Frontify/sketch/master/.appcast.xml",
     "homepage": "https://github.com/Frontify/sketch",
-    "lastUpdated": "2026-11-01 02:45:20 UTC"
+    "lastUpdated": "2026-12-07 11:03:32 UTC"
   },
   {
     "title": "AutoFixiOSTextLineHeight",
@@ -7004,7 +7015,7 @@
     "author": "Aurélien Grimaud",
     "homepage": "https://uicp.ylb.lt/website-download",
     "version": "5.3.0",
-    "lastUpdated": "2026-12-01 05:50:40 UTC",
+    "lastUpdated": "2026-12-06 18:30:39 UTC",
     "appcast": "https://raw.githubusercontent.com/a-ng-d/sketch-ui-color-palette/refs/heads/dev/appcast.json",
     "icon": "https://raw.githubusercontent.com/a-ng-d/sketch-ui-color-palette/refs/heads/dev/assets/uicp_icon.png"
   },
@@ -7216,7 +7227,7 @@
     "version": "1.1.0",
     "appcast": "https://layergrab.com/sketch/appcast.json",
     "icon": "https://layergrab.com/brand/icon-512.png",
-    "lastUpdated": "2026-11-25 12:38:50 UTC"
+    "lastUpdated": "2026-12-10 17:05:13 UTC"
   },
   {
     "appcast": "https://raw.githubusercontent.com/transglot/sketch-plugin/main/appcast.json",
@@ -7231,11 +7242,21 @@
     "lastUpdated": "2026-10-30 13:41:20 UTC"
   },
   {
+    "identifier": "com.roywj.gridsorter",
+    "appcast": "https://roywj.com/tools/grid-sorter/appcast.json",
+    "homepage": "https://roywj.com/tools/grid-sorter/",
+    "version": "1.0.7",
+    "title": "Grid Sorter",
+    "name": "grid-sorter",
+    "description": "Sort objects, graphics and frames automatically as grid with custom columns and gaps.",
+    "author": "Royyan Wijaya",
+    "lastUpdated": "2026-12-11 00:00:00 UTC"
+  },
+  {
     "identifier": "app.mambo3d.sketch",
     "title": "Mambo3D",
     "name": "mambo3d",
     "description": "Turn anything into a 3D object. Pick a shape, choose a material, tune colors, orientation and motion, then add it to your design as an image or save it to your Desktop.",
-    "owner": "marcellostudio",
     "author": "Marcello Di Giovanni",
     "homepage": "https://mambo3d.app/sketch",
     "version": "1.0.0",
