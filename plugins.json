@@ -7286,5 +7286,17 @@
     "version": "0.6.1",
     "appcast": "https://github.com/thomaszdxsn/sketch-local-pins/releases/latest/download/appcast.json",
     "lastUpdated": "2026-12-06 18:47:06 UTC"
+  },
+  {
+    "identifier": "io.paymos.sketch.checkout",
+    "appcast": "https://raw.githubusercontent.com/Paymos-labs/sketch-paymos/main/appcast.xml",
+    "homepage": "https://paymos.io/docs/overview",
+    "version": "1.0.0",
+    "title": "Paymos Checkout",
+    "name": "paymos-checkout",
+    "description": "Insert Paymos crypto checkout cards, supported stablecoin and XAUT badges, and validate hosted checkout URLs directly in Sketch.",
+    "author": "Paymos Labs",
+    "authorEmail": "support@paymos.io",
+    "lastUpdated": "2026-12-19 00:00:00 UTC"
   }
 ]
