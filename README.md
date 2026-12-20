@@ -72,6 +72,8 @@ A list of Sketch plugins hosted at GitHub, in alphabetical order.
 
 ## Sorted by last update (newest on top)
 
+- [Soaring Symbols](https://github.com/soaring-symbols/sketch), by Anh Thang Bui: Search airlines and alliances by name or code and insert their logos, icons and tails as vector layers, with monochrome marks in any color.
+- [Mesh Gradients](https://github.com/oodesign/mesh-gradients), by oodesign: Create awesome mesh gradients, right inside of Sketch.
 - [Grid Sorter](https://roywj.com/tools/grid-sorter/), by Royyan Wijaya: Sort objects, graphics and frames automatically as grid with custom columns and gaps.
 - [Mambo3D](https://mambo3d.app/sketch), by Marcello Di Giovanni: Turn anything into a 3D object. Pick a shape, choose a material, tune colors, orientation and motion, then add it to your design as an image or save it to your Desktop.
 - [Layergrab — Image to Layers](https://layergrab.com/sketch-plugin), by LayerGrab: Split any image into separate, named transparent layers with AI, right in Sketch, or pull out just the object you name. Each element comes back complete, with the background filled in behind it.
@@ -79,7 +81,6 @@ A list of Sketch plugins hosted at GitHub, in alphabetical order.
 - [Local Ai Pins](https://github.com/thomaszdxsn/sketch-local-pins), by Sketch Local Pins Contributors: Zero-dependency, zero-layer local feedback pins for Sketch with sidecar JSON persistence, native canvas pin overlays, Figma-style inline comment popovers, embedded review drawer, and offline Sketch MCP integration.
 - [Image to Layers Ai](https://www.imagetolayers.com/sketch-plugin), by Image to Layers: Separate any selected Sketch layer into independent transparent layers and run AI generative layer edits directly in Sketch.
 - [UI Color Palette /one・wcag Color Palette Manager for Apps & Websites](https://uicp.ylb.lt/website-download), by Aurélien Grimaud: Color Palettes that meet WCAG Guidelines and Operations
-- [Soaring Symbols](https://github.com/soaring-symbols/sketch), by Anh Thang Bui: Search airlines and alliances by name or code and insert their logos, icons and tails as vector layers, with monochrome marks in any color.
 - [Stark](http://www.getstark.co), by Stark Lab, Inc.: Ensure your design is accessible and high contrast for every type of color blindness.
 - [Sketch Title Case](https://github.com/hemmingsson/sketch-title-case), by Mattias Hemmingsson: Sketch Plugin to make text Title Case
 - [Imvia Creative Bridge](https://github.com/xiongrubing335100-beep/imvia-downloads), by RuBing Xiong: Transfer selected images between Sketch, supported browser targets, and Photoshop through the local IMVIA Creative Bridge.
@@ -123,7 +124,6 @@ A list of Sketch plugins hosted at GitHub, in alphabetical order.
 - [Phosphor Icons](https://phosphoricons.com), by Tobias Fried: A flexible icon family for interfaces, diagrams, presentations — whatever, really.
 - [Dockpreview](https://github.com/fnky/sketch-dockpreview), by Christian Petersen: A Sketch plugin that lets you preview your current artboard in the Dock.
 - [Sketch Measure](https://github.com/utom/sketch-measure), by utom: Make it a fun to create spec for developers and teammates! Automatically generating html page with one click, inspect all the design details including CSS Styles on it offline.
-- [Mesh Gradients](https://github.com/oodesign/mesh-gradients), by oodesign: Create awesome mesh gradients, right inside of Sketch.
 - [Ephoto Dam](https://guides.addons.ephoto-dam.com/sketch/), by Einden: Integrate your Ephoto Dam on Sketch to import and export media.
 - [🍳Pan](https://github.com/arvinxx/pan), by arvinxx: 用平底锅才是王者
 - [Zeplin](https://zeplin.io), by Zeplin: Zeplin Sketch Plugin.
