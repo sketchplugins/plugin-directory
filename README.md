@@ -38,6 +38,7 @@ A list of Sketch plugins hosted at GitHub, in alphabetical order.
 - [Miro Plugin for Sketch](https://github.com/miroapp/sketch_plugin), by Miro: Add, share and discuss your Sketch artboards with the team in Miro. The plugin allow to sync the artboards with the boards in one click
 - [Mockuuups Studio](https://mockuuups.studio/sketch/), by Mockuuups: Easily create beautiful mockups from your Sketch files
 - [Overrides Manager](https://github.com/ozgurgunes/Sketch-Overrides-Manager), by Ozgur Gunes: A Sketch plugin which makes managing overrides easier.
+- [Paymos Checkout](https://github.com/Paymos-labs/sketch-paymos), by Paymos Labs: Insert Paymos crypto checkout cards, supported stablecoin and XAUT badges, and validate hosted checkout URLs directly in Sketch.
 - [Phosphor Icons](https://phosphoricons.com), by Tobias Fried: A flexible icon family for interfaces, diagrams, presentations — whatever, really.
 - [Phrase Strings Plugin](https://phrase.com/integrations/sketch/), by Phrase: Start localization during the design phase. Easily preview your designs in multiple languages and optimize your UI for all markets with the Phrase Strings plugin.
 - [picasso](https://github.com/wuba/Picasso), by huangwencun: Picasso是58同城推出的一款sketch生成代码插件，可将sketch设计稿自动解析成还原精准，可用度高的前端代码
@@ -72,6 +73,7 @@ A list of Sketch plugins hosted at GitHub, in alphabetical order.
 
 ## Sorted by last update (newest on top)
 
+- [Paymos Checkout](https://github.com/Paymos-labs/sketch-paymos), by Paymos Labs: Insert Paymos crypto checkout cards, supported stablecoin and XAUT badges, and validate hosted checkout URLs directly in Sketch.
 - [Soaring Symbols](https://github.com/soaring-symbols/sketch), by Anh Thang Bui: Search airlines and alliances by name or code and insert their logos, icons and tails as vector layers, with monochrome marks in any color.
 - [Mesh Gradients](https://github.com/oodesign/mesh-gradients), by oodesign: Create awesome mesh gradients, right inside of Sketch.
 - [Grid Sorter](https://roywj.com/tools/grid-sorter/), by Royyan Wijaya: Sort objects, graphics and frames automatically as grid with custom columns and gaps.
