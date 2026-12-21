@@ -3113,7 +3113,7 @@
     "appcast": "https://raw.githubusercontent.com/oodesign/mesh-gradients/master/.appcast.xml",
     "homepage": "https://github.com/oodesign/mesh-gradients",
     "name": "mesh-gradients",
-    "lastUpdated": "2025-07-18 13:11:55 UTC"
+    "lastUpdated": "2026-12-14 14:22:29 UTC"
   },
   {
     "title": "Blender",
@@ -7273,7 +7273,7 @@
     "appcast": "https://github.com/soaring-symbols/sketch/releases/latest/download/appcast.json",
     "homepage": "https://github.com/soaring-symbols/sketch",
     "author": "Anh Thang Bui",
-    "lastUpdated": "2026-12-03 15:40:31 UTC"
+    "lastUpdated": "2026-12-15 10:57:09 UTC"
   },
   {
     "title": "Local AI Pins",
@@ -7285,15 +7285,16 @@
     "identifier": "org.sketchlocalpins.plugin",
     "version": "0.6.1",
     "appcast": "https://github.com/thomaszdxsn/sketch-local-pins/releases/latest/download/appcast.json",
-    "lastUpdated": "2026-12-06 18:47:06 UTC"
+    "lastUpdated": "2026-12-06 18:47:01 UTC"
   },
   {
     "identifier": "io.paymos.sketch.checkout",
     "appcast": "https://raw.githubusercontent.com/Paymos-labs/sketch-paymos/main/appcast.xml",
-    "homepage": "https://paymos.io/docs/overview",
+    "homepage": "https://github.com/Paymos-labs/sketch-paymos",
     "version": "1.0.0",
     "title": "Paymos Checkout",
-    "name": "paymos-checkout",
+    "name": "sketch-paymos",
+    "owner": "Paymos-labs",
     "description": "Insert Paymos crypto checkout cards, supported stablecoin and XAUT badges, and validate hosted checkout URLs directly in Sketch.",
     "author": "Paymos Labs",
     "authorEmail": "support@paymos.io",
