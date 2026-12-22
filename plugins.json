@@ -1,5 +1,17 @@
 [
   {
+    "identifier": "ai.pixeldojo.pixelmedia.sketch",
+    "appcast": "https://raw.githubusercontent.com/blovett80/pixel-creative-plugins/main/updates/sketch.json",
+    "homepage": "https://github.com/blovett80/pixel-creative-plugins",
+    "version": "0.2.1",
+    "description": "Generate and insert images with PixelDojo or Pixel Router.",
+    "author": "Brian Lovett",
+    "title": "Pixel Media",
+    "name": "pixel-creative-plugins",
+    "owner": "blovett80",
+    "lastUpdated": "2026-12-21 14:51:46 UTC"
+  },
+  {
     "identifier": "com.imagetolayers.sketch",
     "appcast": "https://www.imagetolayers.com/sketch-plugin/appcast.json",
     "homepage": "https://www.imagetolayers.com/sketch-plugin",
