@@ -42,6 +42,7 @@ A list of Sketch plugins hosted at GitHub, in alphabetical order.
 - [Phosphor Icons](https://phosphoricons.com), by Tobias Fried: A flexible icon family for interfaces, diagrams, presentations — whatever, really.
 - [Phrase Strings Plugin](https://phrase.com/integrations/sketch/), by Phrase: Start localization during the design phase. Easily preview your designs in multiple languages and optimize your UI for all markets with the Phrase Strings plugin.
 - [picasso](https://github.com/wuba/Picasso), by huangwencun: Picasso是58同城推出的一款sketch生成代码插件，可将sketch设计稿自动解析成还原精准，可用度高的前端代码
+- [Pixel Media](https://github.com/blovett80/pixel-creative-plugins), by Brian Lovett: Generate and insert images with PixelDojo or Pixel Router.
 - [Rename Instances](https://github.com/exevil/sketch-rename-instances), by Vyacheslav Dubovitsky: Tiny single-command Sketch plugin that renames every symbol instance with its master's name.
 - [Sketch Guides](https://github.com/luvmex/sketch-guides), by Celyn Xie: Add Guides to edges and midpoints at once.
 - [Sketch Layer Comps](https://github.com/ozgurgunes/sketch-layer-comps), by Özgür Güneş: A plugin which saves and applies layer states to create different compositions of current page.
@@ -65,6 +66,7 @@ A list of Sketch plugins hosted at GitHub, in alphabetical order.
 - [Turkish Data](https://github.com/ozgurgunes/Sketch-Turkish-Data), by Özgür Güneş: Turkish data supplier plugin.
 - [Typograf](https://github.com/deniskozeev/sketch-typograf-plugin), by Denis Kozeev: Sketch plugin that applies proper typography (smart quotes, dashes, non-breaking spaces) to text layers. Supports Russian and English.
 - [UI Color Palette /one・wcag Color Palette Manager for Apps & Websites](https://uicp.ylb.lt/website-download), by Aurélien Grimaud: Color Palettes that meet WCAG Guidelines and Operations
+- [UniRate](https://unirate-api.github.io/sketch/), by UniRate API: Convert prices in selected text layers to another currency with live exchange rates from UniRate API.
 - [Zeplin](https://zeplin.io), by Zeplin: Zeplin Sketch Plugin.
 - [🍳Pan](https://github.com/arvinxx/pan), by arvinxx: 用平底锅才是王者
 - [🦁 A Lion](https://github.com/KevinGutowski/A-Lion), by Kevin Gutowski: Align your layers to a key layer.
@@ -73,6 +75,8 @@ A list of Sketch plugins hosted at GitHub, in alphabetical order.
 
 ## Sorted by last update (newest on top)
 
+- [UniRate](https://unirate-api.github.io/sketch/), by UniRate API: Convert prices in selected text layers to another currency with live exchange rates from UniRate API.
+- [Pixel Media](https://github.com/blovett80/pixel-creative-plugins), by Brian Lovett: Generate and insert images with PixelDojo or Pixel Router.
 - [Paymos Checkout](https://github.com/Paymos-labs/sketch-paymos), by Paymos Labs: Insert Paymos crypto checkout cards, supported stablecoin and XAUT badges, and validate hosted checkout URLs directly in Sketch.
 - [Soaring Symbols](https://github.com/soaring-symbols/sketch), by Anh Thang Bui: Search airlines and alliances by name or code and insert their logos, icons and tails as vector layers, with monochrome marks in any color.
 - [Mesh Gradients](https://github.com/oodesign/mesh-gradients), by oodesign: Create awesome mesh gradients, right inside of Sketch.
