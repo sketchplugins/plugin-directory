@@ -9,7 +9,7 @@
     "title": "Pixel Media",
     "name": "pixel-creative-plugins",
     "owner": "blovett80",
-    "lastUpdated": "2026-12-21 14:51:46 UTC"
+    "lastUpdated": "2026-12-22 17:41:34 UTC"
   },
   {
     "identifier": "com.imagetolayers.sketch",
@@ -3084,7 +3084,7 @@
     "author": "Iconscout",
     "owner": "iconscout",
     "name": "icondrop",
-    "lastUpdated": "2023-05-24 12:40:18 UTC"
+    "lastUpdated": "2026-12-26 04:20:35 UTC"
   },
   {
     "author": "Smartling",
@@ -3907,7 +3907,7 @@
     "owner": "Frontify",
     "appcast": "https://raw.githubusercontent.com/Frontify/sketch/master/.appcast.xml",
     "homepage": "https://github.com/Frontify/sketch",
-    "lastUpdated": "2026-12-07 11:03:32 UTC"
+    "lastUpdated": "2026-12-23 04:18:45 UTC"
   },
   {
     "title": "AutoFixiOSTextLineHeight",
@@ -7027,7 +7027,7 @@
     "author": "Aurélien Grimaud",
     "homepage": "https://uicp.ylb.lt/website-download",
     "version": "5.3.0",
-    "lastUpdated": "2026-12-06 18:30:39 UTC",
+    "lastUpdated": "2026-12-26 21:29:56 UTC",
     "appcast": "https://raw.githubusercontent.com/a-ng-d/sketch-ui-color-palette/refs/heads/dev/appcast.json",
     "icon": "https://raw.githubusercontent.com/a-ng-d/sketch-ui-color-palette/refs/heads/dev/assets/uicp_icon.png"
   },
@@ -7285,7 +7285,7 @@
     "appcast": "https://github.com/soaring-symbols/sketch/releases/latest/download/appcast.json",
     "homepage": "https://github.com/soaring-symbols/sketch",
     "author": "Anh Thang Bui",
-    "lastUpdated": "2026-12-15 10:57:09 UTC"
+    "lastUpdated": "2026-12-25 13:09:40 UTC"
   },
   {
     "title": "Local AI Pins",
@@ -7310,7 +7310,7 @@
     "description": "Insert Paymos crypto checkout cards, supported stablecoin and XAUT badges, and validate hosted checkout URLs directly in Sketch.",
     "author": "Paymos Labs",
     "authorEmail": "support@paymos.io",
-    "lastUpdated": "2026-12-19 00:00:00 UTC"
+    "lastUpdated": "2026-12-19 04:21:05 UTC"
   },
   {
     "title": "UniRate",
