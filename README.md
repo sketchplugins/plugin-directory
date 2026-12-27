@@ -25,6 +25,7 @@ A list of Sketch plugins hosted at GitHub, in alphabetical order.
 - [Glyph Palette](https://glyphpalette.com), by workingon.studio: Browse and insert icons from multiple libraries - Material Symbols, Lucide, Carbon, HeroIcons, Font Awesome Brands, Phosphor, and Bootstrap Icons - directly onto the canvas in Sketch.
 - [Grid Sorter](https://roywj.com/tools/grid-sorter/), by Royyan Wijaya: Sort objects, graphics and frames automatically as grid with custom columns and gaps.
 - [Gun & Ammo Data](https://github.com/gunsnprices/sketch-gunsnprices), by GunsNPrices: Data sources with real firearm models, product titles, gun prices, calibers, ammo boxes and cost per round from the GunsNPrices catalog of US gun stores, plus a command that normalizes caliber names. Works offline.
+- [Icondrop](https://github.com/iconscout/icondrop), by Iconscout: Get access to 300,000+ icons right into Sketch App
 - [IconFlower](https://medium.com/sketch-app-sources/sketch-app-plugin-iconflower-8fc84eef53d6), by Avadh: Arrange icons, images and shapes in Phyllotaxis ( leaf arrangement) patterns. Leaf arrangement pattern in a sunflower, for example.
 - [Image Finder + Ai](https://github.com/deniskozeev/sketch-image-finder), by Denis Kozeev: Search Unsplash, Pexels and Pixabay, and generate photos or SVG vectors with AI from a text prompt or a reference image — right inside Sketch.
 - [Image to Layers Ai](https://www.imagetolayers.com/sketch-plugin), by Image to Layers: Separate any selected Sketch layer into independent transparent layers and run AI generative layer edits directly in Sketch.
@@ -75,18 +76,19 @@ A list of Sketch plugins hosted at GitHub, in alphabetical order.
 
 ## Sorted by last update (newest on top)
 
-- [UniRate](https://unirate-api.github.io/sketch/), by UniRate API: Convert prices in selected text layers to another currency with live exchange rates from UniRate API.
-- [Pixel Media](https://github.com/blovett80/pixel-creative-plugins), by Brian Lovett: Generate and insert images with PixelDojo or Pixel Router.
-- [Paymos Checkout](https://github.com/Paymos-labs/sketch-paymos), by Paymos Labs: Insert Paymos crypto checkout cards, supported stablecoin and XAUT badges, and validate hosted checkout URLs directly in Sketch.
+- [UI Color Palette /one・wcag Color Palette Manager for Apps & Websites](https://uicp.ylb.lt/website-download), by Aurélien Grimaud: Color Palettes that meet WCAG Guidelines and Operations
+- [Icondrop](https://github.com/iconscout/icondrop), by Iconscout: Get access to 300,000+ icons right into Sketch App
 - [Soaring Symbols](https://github.com/soaring-symbols/sketch), by Anh Thang Bui: Search airlines and alliances by name or code and insert their logos, icons and tails as vector layers, with monochrome marks in any color.
+- [Frontify Plugin](https://github.com/Frontify/sketch), by Frontify: Connecting your brand and design worlds
+- [Pixel Media](https://github.com/blovett80/pixel-creative-plugins), by Brian Lovett: Generate and insert images with PixelDojo or Pixel Router.
+- [UniRate](https://unirate-api.github.io/sketch/), by UniRate API: Convert prices in selected text layers to another currency with live exchange rates from UniRate API.
+- [Paymos Checkout](https://github.com/Paymos-labs/sketch-paymos), by Paymos Labs: Insert Paymos crypto checkout cards, supported stablecoin and XAUT badges, and validate hosted checkout URLs directly in Sketch.
 - [Mesh Gradients](https://github.com/oodesign/mesh-gradients), by oodesign: Create awesome mesh gradients, right inside of Sketch.
 - [Grid Sorter](https://roywj.com/tools/grid-sorter/), by Royyan Wijaya: Sort objects, graphics and frames automatically as grid with custom columns and gaps.
 - [Mambo3D](https://mambo3d.app/sketch), by Marcello Di Giovanni: Turn anything into a 3D object. Pick a shape, choose a material, tune colors, orientation and motion, then add it to your design as an image or save it to your Desktop.
 - [Layergrab — Image to Layers](https://layergrab.com/sketch-plugin), by LayerGrab: Split any image into separate, named transparent layers with AI, right in Sketch, or pull out just the object you name. Each element comes back complete, with the background filled in behind it.
-- [Frontify Plugin](https://github.com/Frontify/sketch), by Frontify: Connecting your brand and design worlds
 - [Local Ai Pins](https://github.com/thomaszdxsn/sketch-local-pins), by Sketch Local Pins Contributors: Zero-dependency, zero-layer local feedback pins for Sketch with sidecar JSON persistence, native canvas pin overlays, Figma-style inline comment popovers, embedded review drawer, and offline Sketch MCP integration.
 - [Image to Layers Ai](https://www.imagetolayers.com/sketch-plugin), by Image to Layers: Separate any selected Sketch layer into independent transparent layers and run AI generative layer edits directly in Sketch.
-- [UI Color Palette /one・wcag Color Palette Manager for Apps & Websites](https://uicp.ylb.lt/website-download), by Aurélien Grimaud: Color Palettes that meet WCAG Guidelines and Operations
 - [Stark](http://www.getstark.co), by Stark Lab, Inc.: Ensure your design is accessible and high contrast for every type of color blindness.
 - [Sketch Title Case](https://github.com/hemmingsson/sketch-title-case), by Mattias Hemmingsson: Sketch Plugin to make text Title Case
 - [Imvia Creative Bridge](https://github.com/xiongrubing335100-beep/imvia-downloads), by RuBing Xiong: Transfer selected images between Sketch, supported browser targets, and Photoshop through the local IMVIA Creative Bridge.
