@@ -7164,10 +7164,10 @@
   },
   {
     "title": "Sketch to Icon Composer",
-    "description": "Copies each top-level layer of the selected frame to the clipboard as full-frame SVG files, ready to drop into Apple's Icon Composer.",
+    "description": "Copy iOS and macOS icon layers to Apple's Icon Composer",
     "name": "sketch-to-icon-composer",
     "owner": "yoshi2ys",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "appcast": "https://github.com/yoshi2ys/sketch-to-icon-composer/releases/latest/download/appcast.json",
     "homepage": "https://github.com/yoshi2ys/sketch-to-icon-composer",
     "author": "yoshi2ys",
