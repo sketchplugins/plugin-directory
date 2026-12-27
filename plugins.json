@@ -7164,7 +7164,7 @@
   },
   {
     "title": "Sketch to Icon Composer",
-    "description": "Copy iOS and macOS icon layers to Apple's Icon Composer",
+    "description": "Copy iOS and macOS icon layers for Apple's Icon Composer",
     "name": "sketch-to-icon-composer",
     "owner": "yoshi2ys",
     "version": "1.1.0",
