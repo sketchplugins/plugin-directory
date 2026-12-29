@@ -345,14 +345,6 @@
     "lastPushedAt": "2022-02-24 00:51:53 UTC"
   },
   {
-    "title": "Specify (Alpha)",
-    "description": "Export styles and assets to your Specify Libraries.",
-    "author": "Specify SAS",
-    "appcast": "http://specify-plugins.s3.amazonaws.com/appcast.xml",
-    "homepage": "https://specifyapp.com",
-    "lastUpdated": "2020-03-17 00:00:00 UTC"
-  },
-  {
     "description": "Add blur effect to artboards for testing visual hierarchy easily in your design process.",
     "title": "Blur Artboard",
     "author": "Duan",
