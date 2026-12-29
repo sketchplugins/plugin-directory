@@ -137,4 +137,44 @@ class PluginRecencyTest < Minitest::Test
     assert_equal '2024-01-01 00:00:00 UTC', record['lastUpdated']
     assert_equal '2024-01-01 00:00:00 UTC', record['lastPushedAt']
   end
+
+  def test_broken_appcast_falls_back_to_code
+    client = FakeGithubClient.new(
+      commits: [commit('code', '2023-05-01T00:00:00Z')],
+      details: { 'code' => { files: [{ filename: 'src/plugin.js' }] } }
+    )
+    broken_loaders = {
+      'missing' => ->(_url) { raise 'Appcast request failed with HTTP 404' },
+      'invalid' => ->(_url) { '<html><link crossorigin></html>' }
+    }
+
+    broken_loaders.each do |reason, loader|
+      record = plugin('appcast' => 'https://example.com/appcast.xml')
+      updater = PluginDirectory::RecencyUpdater.new(github_client: client, appcast_loader: loader)
+
+      capture_io { assert updater.update(record, metadata('2023-05-01T00:00:00Z')), reason }
+      assert_equal '2023-05-01 00:00:00 UTC', record['lastUpdated']
+      assert_equal 'code', record['lastUpdatedSource']
+      assert_equal '2023-05-01 00:00:00 UTC', record['lastPushedAt']
+    end
+  end
+
+  def test_broken_appcast_keeps_newer_appcast_date
+    client = FakeGithubClient.new(
+      commits: [commit('code', '2023-05-01T00:00:00Z')],
+      details: { 'code' => { files: [{ filename: 'src/plugin.js' }] } }
+    )
+    record = plugin(
+      'appcast' => 'https://example.com/appcast.xml',
+      'lastUpdated' => '2024-02-01 00:00:00 UTC',
+      'lastUpdatedSource' => 'appcast'
+    )
+    updater = PluginDirectory::RecencyUpdater.new(
+      github_client: client, appcast_loader: ->(_url) { raise 'Appcast request failed with HTTP 503' }
+    )
+
+    capture_io { assert updater.update(record, metadata('2024-03-01T00:00:00Z')) }
+    assert_equal '2024-02-01 00:00:00 UTC', record['lastUpdated']
+    assert_equal 'appcast', record['lastUpdatedSource']
+  end
 end

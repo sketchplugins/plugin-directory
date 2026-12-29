@@ -165,16 +165,15 @@ task :lastUpdated do
     repository_metadata = metadata[repository]
     next unless repository_metadata
 
-    if plugin['lastPushedAt'].nil?
-      next if backfilled >= backfill_limit
+    needs_backfill = plugin['lastPushedAt'].nil?
+    next if needs_backfill && backfilled >= backfill_limit
+    next unless updater.update(plugin, repository_metadata)
 
-      backfilled += 1
-    end
-
-    updated += 1 if updater.update(plugin, repository_metadata)
+    updated += 1
+    backfilled += 1 if needs_backfill
   end
 
-  puts "Updated recency for #{updated} plugin(s); inspected #{backfilled} legacy record(s)"
+  puts "Updated recency for #{updated} plugin(s); backfilled #{backfilled} legacy record(s)"
 
   File.open("plugins.json","w") do |f|
     f.write(JSON.pretty_generate(json_data, :indent => "  "))

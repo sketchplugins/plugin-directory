@@ -109,6 +109,9 @@ module PluginDirectory
       candidates << code if code
 
       latest = candidates.compact.max_by { |candidate| candidate[:date] }
+      if appcast[:failed] && newer_appcast_date?(plugin, latest)
+        latest = nil
+      end
       if latest
         plugin['lastUpdated'] = format_time(latest[:date])
         plugin['lastUpdatedSource'] = latest[:source]
@@ -139,8 +142,13 @@ module PluginDirectory
     def appcast_candidate(url, repository)
       return { candidate: nil, has_items: nil, path: nil } if url.to_s.empty?
 
-      feed = parse_appcast(@appcast_loader.call(url))
       location = github_appcast_location(url)
+      begin
+        feed = parse_appcast(@appcast_loader.call(url))
+      rescue StandardError => error
+        warn "Ignoring appcast for #{repository}: #{error.message.lines.first.to_s.strip}"
+        return { candidate: nil, has_items: nil, path: location && location[:path], failed: true }
+      end
       candidate = nil
 
       if feed[:has_items]
@@ -153,6 +161,13 @@ module PluginDirectory
       end
 
       { candidate: candidate, has_items: feed[:has_items], path: location && location[:path] }
+    end
+
+    def newer_appcast_date?(plugin, latest)
+      return false unless plugin['lastUpdatedSource'] == 'appcast'
+
+      previous = parse_time(plugin['lastUpdated'])
+      previous && (latest.nil? || previous > latest[:date])
     end
 
     def code_candidate(repository, appcast_path, appcast_has_items)
