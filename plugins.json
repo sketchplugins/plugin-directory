@@ -365,7 +365,6 @@
     "homepage": "https://github.com/alibaba-fusion/cool",
     "appcast": "https://alifd.oss-cn-hangzhou.aliyuncs.com/sketch-fusion/appcast.xml",
     "lastUpdated": "2018-07-15 09:18:41 UTC",
-    "lastUpdatedSource": "legacy",
     "lastPushedAt": "2018-07-15 09:18:41 UTC"
   },
   {
@@ -2986,7 +2985,6 @@
     "author": "Cole Perkins",
     "lastUpdated": "2020-08-28 16:28:17 UTC",
     "title": "QuickColor",
-    "lastUpdatedSource": "legacy",
     "lastPushedAt": "2020-08-28 16:28:17 UTC"
   },
   {

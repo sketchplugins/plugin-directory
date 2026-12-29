@@ -136,9 +136,6 @@ task :lastUpdated do
   json_data = get_plugins_from_json
   metadata = PluginDirectory::GithubMetadata.new(GITHUB_AUTH_TOKEN).fetch(json_data)
   updater = PluginDirectory::RecencyUpdater.new(github_client: client)
-  backfill_limit = ENV.fetch('BACKFILL_LIMIT', '25')
-  backfill_limit = backfill_limit == 'all' ? json_data.length : Integer(backfill_limit)
-  backfilled = 0
   updated = 0
 
   json_data.each do |plugin|
@@ -148,15 +145,10 @@ task :lastUpdated do
     repository_metadata = metadata[repository]
     next unless repository_metadata
 
-    needs_backfill = plugin['lastPushedAt'].nil?
-    next if needs_backfill && backfilled >= backfill_limit
-    next unless updater.update(plugin, repository_metadata)
-
-    updated += 1
-    backfilled += 1 if needs_backfill
+    updated += 1 if updater.update(plugin, repository_metadata)
   end
 
-  puts "Updated recency for #{updated} plugin(s); backfilled #{backfilled} legacy record(s)"
+  puts "Updated recency for #{updated} plugin(s)"
 
   File.open("plugins.json","w") do |f|
     f.write(JSON.pretty_generate(json_data, :indent => "  "))

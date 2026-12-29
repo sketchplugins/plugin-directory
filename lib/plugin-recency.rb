@@ -115,8 +115,6 @@ module PluginDirectory
       if latest
         plugin['lastUpdated'] = format_time(latest[:date])
         plugin['lastUpdatedSource'] = latest[:source]
-      elsif plugin['lastUpdated'] && !plugin['lastUpdatedSource']
-        plugin['lastUpdatedSource'] = 'legacy'
       end
 
       plugin['lastPushedAt'] = formatted_push
