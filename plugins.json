@@ -66,7 +66,10 @@
     "description": "Simple plugin to recursively export exportable layers in a selected naming scheme",
     "author": "commonpike",
     "homepage": "https://github.com/commonpike/sketch-recursive-export",
-    "lastUpdated": "2024-12-15 17:07:00 CET"
+    "lastUpdated": "2024-12-14 10:33:44 UTC",
+    "owner": "commonpike",
+    "lastUpdatedSource": "code",
+    "lastPushedAt": "2024-12-15 16:34:03 UTC"
   },
   {
     "identifier": "digital.mazz.zerozero",
@@ -240,18 +243,6 @@
     "lastUpdated": "2020-05-25 09:29:23 UTC",
     "lastUpdatedSource": "code",
     "lastPushedAt": "2020-11-06 23:51:30 UTC"
-  },
-  {
-    "title": "Phrase Strings Plugin",
-    "description": "Start localization during the design phase. Easily preview your designs in multiple languages and optimize your UI for all markets with the Phrase Strings plugin.",
-    "name": "phraseapp-sketch",
-    "owner": "phrase",
-    "author": "Phrase",
-    "homepage": "https://phrase.com/integrations/sketch/",
-    "appcast": "https://raw.githubusercontent.com/phrase/phraseapp-sketch/master/.appcast.xml",
-    "lastUpdated": "2025-07-22 13:03:45 UTC",
-    "lastUpdatedSource": "code",
-    "lastPushedAt": "2026-07-15 07:48:48 UTC"
   },
   {
     "title": "Sparkle Export Plugin",
@@ -569,7 +560,10 @@
     "author": "Sabarinathan Masilamani",
     "lastUpdated": "2020-03-15 06:31:24 UTC",
     "lastUpdatedSource": "code",
-    "lastPushedAt": "2020-03-15 06:32:01 UTC"
+    "lastPushedAt": "2020-03-15 06:32:01 UTC",
+    "categories": [
+      "workflow-organization"
+    ]
   },
   {
     "description": "A set of plugins for Sketch include drawing links & marks, UI Kit & Color sync, font & text replacing.",
@@ -8441,11 +8435,15 @@
   },
   {
     "title": "CreatoCode",
-    "name": "CreatoCode",
+    "name": "CreatoCodeSketchPlugin",
     "description": "Easily convert design drafts into code, streamline the development process, and seamlessly connect your creativity with reality.",
     "appcast": "https://raw.githubusercontent.com/CreatoCode/CreatoCodeSketchPlugin/main/appcast.xml",
     "homepage": "https://github.com/CreatoCode/CreatoCodeSketchPlugin",
-    "author": "flashgeek"
+    "author": "flashgeek",
+    "owner": "CreatoCode",
+    "lastUpdated": "2024-02-26 13:16:14 UTC",
+    "lastUpdatedSource": "appcast",
+    "lastPushedAt": "2024-02-26 13:16:18 UTC"
   },
   {
     "title": "autorename",
@@ -8475,7 +8473,8 @@
     "name": "Sketch to Sitely Website Builder",
     "author": "Sitely",
     "homepage": "https://sitely.app/docs/sketch-plugin.html",
-    "appcast": "https://sitely.app/sketch/appcast.xml"
+    "appcast": "https://sitely.app/sketch/appcast.xml",
+    "lastUpdated": "2025-06-05 14:45:25 UTC"
   },
   {
     "title": "svgo-for-elements",
@@ -8516,9 +8515,13 @@
   {
     "title": "Circular Text",
     "description": "It helps to create circular text effect.",
-    "name": "Circular Text",
+    "name": "Circular-Text-Sketch-Plugin",
     "author": "Rohit Chautmol",
-    "homepage": "https://github.com/roohit1234/Circular-Text-Sketch-Plugin"
+    "homepage": "https://github.com/roohit1234/Circular-Text-Sketch-Plugin",
+    "owner": "roohit1234",
+    "lastUpdated": "2025-02-17 11:24:23 UTC",
+    "lastUpdatedSource": "code",
+    "lastPushedAt": "2025-02-17 11:24:24 UTC"
   },
   {
     "name": "color-magic",
@@ -8539,7 +8542,8 @@
     "description": "Arrange page-level layers by name",
     "author": "Leonardo Hancevich",
     "owner": "followleohans",
-    "homepage": "https://leohans.gumroad.com/l/arrangeit"
+    "homepage": "https://leohans.gumroad.com/l/arrangeit",
+    "lastUpdated": "2026-01-30 16:28:20 UTC"
   },
   {
     "name": "Component-Browser-Sketch-Plugin",
@@ -8792,7 +8796,10 @@
     "version": "1.0.0",
     "appcast": "https://mambo3d.app/sketch/appcast.json",
     "icon": "https://mambo3d.app/sketch/icon.png",
-    "lastUpdated": "2026-12-10 19:10:21 UTC"
+    "lastUpdated": "2026-12-10 19:10:21 UTC",
+    "categories": [
+      "visual-transforms"
+    ]
   },
   {
     "title": "Soaring Symbols",
