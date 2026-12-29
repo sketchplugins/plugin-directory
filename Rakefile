@@ -74,7 +74,7 @@ A list of Sketch plugins hosted at GitHub, in alphabetical order.
 
 Plugins that haven’t been updated since before 2020 stay in `plugins.json`, but don’t appear here or on [the website](https://www.sketch.com/plugins/).
 
-**Note:** if you want to add yours, just send a pull request, or use [skpm](https://skpm.io) to develop it (skpm takes care of publishing automatically). Please [include an icon](CONTRIBUTING.md#add-an-icon). Once your plugin is added here, it will appear on [the website](https://www.sketch.com/plugins/) as soon as we make a new deploy (that can take anywhere from a few minutes to a few days)
+**Note:** if you want to add yours, just send a pull request. Please [include an icon](CONTRIBUTING.md#add-an-icon). Once your plugin is added here, it will appear on [the website](https://www.sketch.com/plugins/) as soon as we make a new deploy (that can take anywhere from a few minutes to a few days)
 
 EOF
 
