@@ -1,8 +1,7 @@
-#encoding: utf-8
-
 require 'json'
 require 'time'
 require "./lib/plugin-directory-utils"
+require "./lib/plugin-recency"
 
 GITHUB_AUTH_TOKEN = ENV['GITHUB_TOKEN']
 
@@ -13,7 +12,6 @@ end
 
 def fix_plugin_title plugin
   if (plugin['name'] == plugin['title'] && !(IGNORE.include? plugin['title'])) || plugin['title'] == nil
-    # puts "— #{plugin['name']} - #{plugin['title']}: Plugin title is wrong, fixing"
     plugin['title'] = titlefy(plugin['name'])
   end
 end
@@ -24,109 +22,80 @@ def get_plugins_from_json
   JSON.parse(data)
 end
 
-def is_plugin_too_old? plugin
-  if plugin['lastUpdated']
-    last_update = Time.parse(plugin['lastUpdated'])
-    # If plugin is more than two years old, it is probably not maintained
-    return (Time.now - last_update) > 60_000_000
-  else
-    return false
-  end
+def save_plugins plugins
+  IO.write('plugins.json', JSON.pretty_generate(plugins))
+end
+
+def github_plugins
+  get_plugins_from_json.select { |plugin| plugin['owner'] && plugin['name'] }
+end
+
+# Keep in sync with the cutoff on https://www.sketch.com/plugins/
+LISTING_CUTOFF = Time.utc(2020, 1, 1)
+
+def listed? plugin
+  plugin['lastUpdated'] && Time.parse(plugin['lastUpdated']) > LISTING_CUTOFF
+end
+
+def readme_line plugin
+  name   = plugin['name']
+  owner  = plugin['owner']
+  author = plugin['author'] || owner
+  url    = plugin['homepage'] || "https://github.com/#{owner.downcase}/#{name.downcase}"
+  desc   = (plugin['description'] || "").strip
+
+  "- [#{title_for plugin}](#{url}), by #{author}:#{" #{desc}" unless desc.empty?}\n"
 end
 
 desc "Clones all repositories to the 'clones' folder"
 task :clone do
-  mkdir "clones" unless File.directory? "clones"
-  get_plugins_from_json.each do |plugin|
-    name  = plugin['name']
-    owner = plugin['owner']
-    url   = "https://github.com/#{owner}/#{name}"
-    system("git clone #{url} clones/#{owner}-#{name}")
+  mkdir_p "clones"
+  github_plugins.each do |plugin|
+    repo = "#{plugin['owner']}/#{plugin['name']}"
+    system("git", "clone", "https://github.com/#{repo}", "clones/#{repo.sub('/', '-')}")
   end
 end
 
 desc "Updates all clones in the 'clones' folder"
 task :update do
-  get_plugins_from_json.each do |plugin|
-    name  = plugin['name']
-    owner = plugin['owner']
-    url   = "https://github.com/#{owner}/#{name}"
+  mkdir_p "clones"
+  github_plugins.each do |plugin|
+    repo   = "#{plugin['owner']}/#{plugin['name']}"
+    folder = "clones/#{repo.sub('/', '-')}"
 
-    if File.directory? "clones/#{owner}-#{name}"
-      puts "Updating #{owner}-#{name} to latest version"
-      system("cd clones/#{owner}-#{name}/ && git up")
+    if File.directory? folder
+      puts "Updating #{repo} to latest version"
+      system("git", "-C", folder, "pull", "--rebase")
     else
-      puts "Cloning #{owner}-#{name} to latest version"
-      system("git clone #{url} clones/#{owner}-#{name}")
+      puts "Cloning #{repo} to latest version"
+      system("git", "clone", "https://github.com/#{repo}", folder)
     end
   end
 end
 
 desc "Generate README.md from plugins.json"
 task :readme do
-
-  plugins = get_plugins_from_json
+  plugins = get_plugins_from_json.select { |plugin| listed? plugin }
 
   output = <<EOF
 # Sketch Plugin Directory
 
 A list of Sketch plugins hosted at GitHub, in alphabetical order.
 
-**Note:** if you want to add yours, just send a pull request, or use [skpm](https://skpm.io) to develop it (skpm takes care of publishing automatically). Once your plugin is added here, it will appear on [the website](https://sketchapp.com/extensions/plugins) as soon as we make a new deploy (that can take anywhere from a few minutes to a few days)
+Plugins that haven’t been updated since before 2020 stay in `plugins.json`, but don’t appear here or on [the website](https://www.sketch.com/plugins/).
+
+**Note:** if you want to add yours, just send a pull request. Please [include an icon](CONTRIBUTING.md#add-an-icon). Once your plugin is added here, it will appear on [the website](https://www.sketch.com/plugins/) as soon as we make a new deploy (that can take anywhere from a few minutes to a few days)
 
 EOF
 
   plugins.sort_by { |k| [ (k["title"] ? k["title"].downcase : k["name"].downcase), (k["owner"] ? k["owner"].downcase : k["author"].downcase) ] }.each do |plugin|
-
-    # puts "Processing #{plugin}"
-
-    name   = plugin['name']
-    title  = title_for plugin
-    owner  = plugin['owner']
-    author = plugin['author'] || owner
-    url    = plugin['homepage'] || "https://github.com/#{owner.downcase}/#{name.downcase}"
-    desc   = (plugin['description'] || "").strip
-
-
-    if is_plugin_too_old? plugin
-      puts "#{title} is too old, lastUpdated: #{plugin['lastUpdated']}"
-      next
-    end
-
-    if plugin['hidden'] == true
-      next
-    end
-
-    output << "- [#{title}](#{url}), by #{author}:"
-    if !desc.empty?
-      output << " #{desc}"
-    end
-    output << "\n"
+    output << readme_line(plugin)
   end
 
   output << "\n\n## Sorted by last update (newest on top)\n\n"
 
-  # plugins.reject { |k| k["lastUpdated"] == nil }.sort_by { |k| Date.parse(k["lastUpdated"]).strftime("%s").to_i }.reverse.each do |plugin|
-  plugins.reject { |k| k["lastUpdated"] == nil }.sort_by { |k| Time.parse(k["lastUpdated"]) }.reverse.each do |plugin|
-    if is_plugin_too_old? plugin
-      next
-    end
-
-    if plugin['hidden'] == true
-      next
-    end
-
-    name   = plugin['name']
-    title  = title_for plugin
-    owner  = plugin['owner']
-    author = plugin['author'] || owner
-    url    = plugin['homepage'] || "https://github.com/#{owner.downcase}/#{name.downcase}"
-    desc   = (plugin['description'] || "").strip
-    output << "- [#{title}](#{url}), by #{author}:"
-    if !desc.empty?
-      output << " #{desc}"
-    end
-    output << "\n"
+  plugins.sort_by { |k| Time.parse(k["lastUpdated"]) }.reverse.each do |plugin|
+    output << readme_line(plugin)
   end
 
   IO.write('README.md',output)
@@ -143,410 +112,245 @@ task :fixtitles do
   end
 end
 
-desc "Update `lastUpdated` field for all plugin in JSON"
+desc "Update `lastUpdated` field for all plugins in JSON"
 task :lastUpdated do
-
   require 'octokit'
-  client = Octokit::Client.new(:access_token => GITHUB_AUTH_TOKEN)
+  abort 'GITHUB_TOKEN is required' if GITHUB_AUTH_TOKEN.to_s.empty?
 
+  client = Octokit::Client.new(:access_token => GITHUB_AUTH_TOKEN)
   json_data = get_plugins_from_json
+  metadata = PluginDirectory::GithubMetadata.new(GITHUB_AUTH_TOKEN).fetch(json_data)
+  updater = PluginDirectory::RecencyUpdater.new(github_client: client)
+  updated = 0
 
   json_data.each do |plugin|
-    # Only check for last push date for plugins with a repo
-    if plugin['owner'] && plugin['name']
-      # puts "Updating #{titlefy(plugin['name'])}"
-      plugin_url = plugin['owner'] + "/" + plugin['name']
-      begin
-        repo = client.repo(plugin_url)
-        # user = client.user(plugin['owner'])
-        # puts "— Plugin was updated at #{repo.pushed_at}"
-        plugin['lastUpdated'] = repo.pushed_at
-      rescue Exception => e
-        puts e
-        puts "https://github.com/#{plugin['owner']}/#{plugin['name']}"
-      end
+    next unless plugin['owner'] && plugin['name']
 
-      # if plugin['name'] == plugin['title'] && plugin['title'] == nil
-      #   puts "— Plugin title is wrong, fixing"
-      #   plugin['title'] = titlefy(plugin['name'])
-      # end
-    else
-      if plugin['lastUpdated'].nil?
-        puts plugin['name']
-        puts plugin['title']
-        puts "— Plugin is not on GitHub, you may want to manually add a date"
-      end
-    end
-    puts
+    repository_metadata = metadata["#{plugin['owner']}/#{plugin['name']}"]
+    next unless repository_metadata
+
+    updated += 1 if updater.update(plugin, repository_metadata)
   end
 
-  File.open("plugins.json","w") do |f|
-    f.write(JSON.pretty_generate(json_data, :indent => "  "))
-  end
+  puts "Updated recency for #{updated} plugin(s)"
 
+  save_plugins json_data
 end
 
 desc "List authors"
 task :authors do
   plugins = get_plugins_from_json
-  authors = plugins.collect { |plugin| (plugin['author'] ? plugin['author'].downcase + " (" + plugin['owner'].downcase + ")" : plugin['owner'].downcase ) }.uniq.sort
+  authors = plugins.map do |plugin|
+    author, owner = plugin.values_at('author', 'owner')
+    (author && owner ? "#{author} (#{owner})" : author || owner).downcase
+  end.uniq.sort
   puts authors
   puts "\n" + authors.size.to_s + " unique authors."
 end
 
 desc "Interactive JSON: prompt user for information about their plugin and generate plugins.json and README.md"
 task :interactive do
-    begin
-        plugin = prompt_for_plugin()
+  begin
+    save_plugin(prompt_for_plugin)
+    puts "plugins.json saved."
 
-        # Save JSON
-        save_json(plugin)
-        STDOUT.puts "plugins.json saved."
+    Rake::Task["readme"].invoke
+    puts "README.md updated."
 
-        # Create readme
-        Rake::Task["readme"].invoke
-        STDOUT.puts "README.md updated."
-
-        STDOUT.puts "To commit your plugin to the plugin directory, open a pull request for https://github.com/sketchplugins/plugin-directory/."
-    rescue SystemExit, Interrupt # Allow for interrupt to leave script
-        exit
-    end
+    puts "To add your plugin to the plugin directory, open a pull request for https://github.com/sketchplugins/plugin-directory/."
+  rescue Interrupt
+    exit
+  end
 end
 
-def prompt_for_plugin()
-    if prompt_yes_no("Is your plugin hosted on GitHub?")
-        return prompt_gh_plugin()
-    else
-        return prompt_inputs({}, false)
-    end
+PLUGIN_BUNDLES_URL = "https://developer.sketch.com/introduction/plugin-bundles/"
+
+def prompt_for_plugin
+  if prompt_yes_no("Is your plugin hosted on GitHub?")
+    prompt_gh_plugin
+  else
+    prompt_inputs({ "lastUpdated" => Time.now.utc }, false)
+  end
 end
 
-def prompt_gh_plugin()
-    STDOUT.puts "What is the URL of your GitHub project?"
-    input = STDIN.gets.strip
-    matches = input.match('(https?://)?github.com/([a-zA-Z0-9\-_]+)/([a-zA-Z0-9\-_]+)/?')
-    owner = matches[2]
-    name = matches[3]
+def prompt_gh_plugin
+  puts "What is the URL of your GitHub project?"
+  input = STDIN.gets.strip
+  owner, name = input.match(%r{github\.com/([\w-]+)/([\w.-]+)})&.captures
 
-    if owner && name
-        STDOUT.puts "Repository owner: '#{owner}', name: '#{name}'"
+  unless owner && name
+    puts "ERROR: '#{input}' is not a valid GitHub repository."
+    return prompt_gh_plugin
+  end
 
-        # Get info from GitHub
-        gh_defaults = get_gh_defaults(owner, name)
+  name = name.delete_suffix(".git")
+  puts "Repository owner: '#{owner}', name: '#{name}'"
 
-        # Use branch to get manifest.json, but don't include in final saved JSON
-        branch = gh_defaults.delete("branch")
+  defaults = get_gh_defaults(owner, name)
+  branch = defaults.delete("branch")
 
-        # Get info from manifest.json file hosted on Git?Hub
-        manifest_defaults = get_manifest_defaults(owner, name, branch)
-
-        # Combine info into default values
-        defaults = gh_defaults.merge(manifest_defaults)
-
-        # Prompt for plugin
-        return prompt_inputs(defaults, true)
-    else
-        STDOUT.puts "ERROR: '#{input}' is not a valid GitHub repository."
-        prompt_gh_url()
-    end
+  prompt_inputs(defaults.merge(get_manifest_defaults(owner, name, branch)), true)
 end
 
 def prompt_inputs(defaults, has_github)
-    plugin = defaults
-    if !has_github
-        plugin['owner'] = prompt_owner()
-    end
+  plugin = defaults.dup
+  plugin['owner'] = prompt_owner unless has_github
 
-    plugin['title'] = prompt_item("Enter a title for your plugin", defaults["title"], !has_github)
-    plugin['description'] = prompt_item("Describe your plugin in 1-2 sentences", defaults["description"], true)
-    plugin['homepage'] = prompt_item("Enter the homepage for your plugin", defaults["homepage"], !has_github)
-    plugin['author'] = prompt_item("Enter your name", defaults["author"], false)
+  plugin['title'] = prompt_item("Enter a title for your plugin", defaults["title"], !has_github)
+  plugin['description'] = prompt_item("Describe your plugin in 1-2 sentences", defaults["description"], true)
+  plugin['homepage'] = prompt_item("Enter the homepage for your plugin", defaults["homepage"], !has_github)
+  plugin['author'] = prompt_item("Enter your name", defaults["author"], false)
+  plugin['icon'] = prompt_item("Enter the https:// URL of a square PNG, JPEG, or WebP icon", defaults["icon"], false)
+  plugin.compact!
 
-    # Filter out nil values
-    plugin = plugin.select{|k,v| v != nil}
+  puts "Your plugin:"
+  plugin.each { |key, value| puts "\t#{key}: #{value}" }
 
-    # Get string representation of plugin options
-    str = plugin.map{|k,v| "\t#{k}: #{v}"}.join("\n")
+  return plugin if prompt_yes_no("Is the above information correct?")
 
-    STDOUT.puts "Your plugin:\n" + str
-
-    if !prompt_yes_no("Is the above information correct?")
-        return prompt_inputs(defaults, has_github)
-    end
-
-    return plugin
+  prompt_inputs(plugin, has_github)
 end
 
-def prompt_owner()
-    owner = prompt_item("Enter the person or organisation who owns this plugin (no spaces or special characters)", nil, true)
+def prompt_owner
+  owner = prompt_item("Enter the person or organisation who owns this plugin (no spaces or special characters)", nil, true)
+  return owner if owner.match?(/\A[\w-]+\z/)
 
-    if !(owner =~ /^[a-zA-Z0-9_\-]+$/)
-        STDOUT.puts "ERROR: Owner can only contain letters, numbers, hyphen, or underscores."
-        return prompt_owner()
-    end
-
-    return owner
+  puts "ERROR: Owner can only contain letters, numbers, hyphens, or underscores."
+  prompt_owner
 end
 
 def prompt_item(prompt, default, required)
-    if required
-        prompt = prompt + " (required)"
-    else
-        prompt = prompt + " (optional)"
-    end
+  puts "#{prompt} (#{required ? 'required' : 'optional'}): #{default}"
+  input = STDIN.gets.strip
 
-    prompt = prompt + ": "
+  return input unless input.empty?
+  return default if default || !required
 
-    if default
-        prompt = prompt + "#{default}"
-    end
+  puts "ERROR: Required field"
+  prompt_item(prompt, default, required)
+end
 
-    STDOUT.puts prompt
-    input = STDIN.gets.strip
-
-    if input.to_s.empty? && default
-        return default
-    elsif input.to_s.empty? && !required
-        return nil
-    elsif !(input.to_s.empty?)
-        return input
-    end
-
-    STDOUT.puts "ERROR: Required field"
-    return prompt_item(prompt, default, required)
+def github_client
+  require 'octokit'
+  Octokit::Client.new(:access_token => GITHUB_AUTH_TOKEN)
 end
 
 def get_gh_defaults(owner, name)
-    require 'octokit'
-    client = Octokit::Client.new()
-    repo_name = "#{owner}/#{name}"
-    defaults = {}
+  repo_name = "#{owner}/#{name}"
+  puts "Checking for '#{repo_name}' on GitHub..."
+  repo = github_client.repo(repo_name)
 
-    STDOUT.puts "Checking for '#{repo_name}' on GitHub..."
-    begin
-        repo = client.repo(repo_name)
-
-        defaults["owner"] = owner
-        defaults["name"] = name
-
-        if !(repo.homepage.to_s.empty?)
-            defaults["homepage"] = repo.homepage
-        else
-            defaults["homepage"] = repo.html_url
-        end
-
-        if !(repo.description.to_s.empty?)
-            defaults["description"] = repo.description
-        end
-
-        defaults["lastUpdated"] = repo.updated_at
-        defaults["branch"] = repo.default_branch
-
-        return defaults
-    rescue SystemExit, Interrupt # Allow for interrupt to leave script
-        exit
-    rescue # Error contacting GitHub API
-        STDOUT.puts "ERROR: The repository '#{repo_name}' does not exist or is not publically accessible on GitHub."
-        exit
-    end
+  {
+    "owner" => owner,
+    "name" => name,
+    "homepage" => repo.homepage.to_s.empty? ? repo.html_url : repo.homepage,
+    "description" => repo.description,
+    "lastUpdated" => repo.pushed_at,
+    "branch" => repo.default_branch
+  }
+rescue Octokit::NotFound
+  puts "ERROR: The repository '#{repo_name}' does not exist or is not publicly accessible on GitHub."
+  exit 1
 end
 
 def get_manifest_defaults(owner, name, branch)
-    content = get_manifest_content(owner, name, branch)
-    if !content
-        return {}
-    end
+  content = get_manifest_content(owner, name, branch)
+  return {} unless content
 
-    defaults = {}
-    begin
-        manifest = JSON.parse(content)
+  manifest = JSON.parse(content)
 
-        name = manifest['name']
-        description = manifest['description']
-        author = manifest['author']
-        homepage = manifest['homepage']
-        identifier = manifest['identifier']
-        version = manifest['version']
+  missing = %w[identifier version].select { |key| manifest[key].to_s.empty? }
+  unless missing.empty?
+    puts "ERROR: The manifest.json file is missing: #{missing.join(', ')}."
+    puts "\tWe suggest that you update your plugin's manifest.json file to contain these values before adding it to the plugin-directory."
+    puts "\tSee Sketch's requirements for plugin bundles: #{PLUGIN_BUNDLES_URL}"
+    prompt_continue
+  end
 
-        error = false
-        if identifier.to_s.empty?
-            error = true
-            STDOUT.puts "ERROR: The manifest.json file does not contain an identifier."
-        end
-        if version.to_s.empty?
-            error = true
-            STDOUT.puts "ERROR: The manifest.json file does not contain a version."
-        end
-
-        if error
-            STDOUT.puts "\tWe suggest that you update your plugin's manifest.json file to contain these values before adding it to the plugin-directory."
-            STDOUT.puts "\tSee Sketch's requirements for plugin bundles: http://developer.sketchapp.com/introduction/plugin-bundles/"
-
-            prompt_continue()
-        end
-
-        if !(name.to_s.empty?)
-            defaults['title'] = name
-        end
-        if !(author.to_s.empty?)
-            defaults['author'] = author
-        end
-        if !(homepage.to_s.empty?)
-            defaults['homepage'] = homepage
-        end
-        if !(description.to_s.empty?)
-            defaults['description'] = description
-        end
-
-        return defaults
-
-    rescue JSON::ParserError
-        STDOUT.puts "ERROR: The manifest.json file for this plugin is not valid JSON."
-        STDOUT.puts "\tWe suggest that you update your plugin to contain a valid manifest.json file before adding it to the plugin-directory."
-        STDOUT.puts "\tTry using a JSON validator to check its contents: https://jsonformatter.curiousconcept.com/"
-
-        prompt_continue()
-
-        return {}
-    end
+  {
+    'title' => manifest['name'],
+    'author' => manifest['author'],
+    'homepage' => manifest['homepage'],
+    'description' => manifest['description']
+  }.reject { |_, value| value.to_s.empty? }
+rescue JSON::ParserError
+  puts "ERROR: The manifest.json file for this plugin is not valid JSON."
+  puts "\tWe suggest that you update your plugin to contain a valid manifest.json file before adding it to the plugin-directory."
+  puts "\tTry using a JSON validator to check its contents: https://jsonformatter.curiousconcept.com/"
+  prompt_continue
+  {}
 end
 
 def get_manifest_content(owner, name, branch)
-    require 'octokit'
-    client = Octokit::Client.new()
-    repo_name = "#{owner}/#{name}"
+  repo_name = "#{owner}/#{name}"
+  client = github_client
 
-    STDOUT.puts "Checking for manifest.json file in '#{repo_name}' on GitHub..."
-    begin
-        tree = client.tree(repo_name, branch, :recursive => true)
+  puts "Checking for manifest.json file in '#{repo_name}' on GitHub..."
+  manifest = client.tree(repo_name, branch, :recursive => true).tree.find do |item|
+    item.path.downcase.end_with?(".sketchplugin/contents/sketch/manifest.json")
+  end
 
-        tree.tree.each do |item|
-            path = item.path
-            if !(path.downcase.end_with? ".sketchplugin/contents/sketch/manifest.json")
-                next
-            end
+  if manifest
+    blob = client.blob(repo_name, manifest.sha)
+    content = blob.encoding == "base64" ? blob.content.unpack1("m") : blob.content
+    return content.force_encoding("utf-8")
+  end
 
-            sha = item.sha
-
-            blob = client.blob(repo_name, sha)
-            encoding = blob.encoding
-            content = blob.content
-            if encoding == "base64"
-                content = Base64.decode64(content)
-            end
-
-            return content
-        end
-
-        STDOUT.puts "ERROR: The plugin in the repository '#{repo_name}' does not have a manifest.json file."
-        STDOUT.puts "\tWe suggest that you update your plugin to contain a valid manifest.json file before adding it to the plugin-directory."
-        STDOUT.puts "\tSee Sketch's requirements for plugin bundles: http://developer.sketchapp.com/introduction/plugin-bundles/"
-
-        prompt_continue()
-
-        return nil
-
-    rescue SystemExit, Interrupt # Allow for interrupt to leave script
-        exit
-    rescue # Error contacting GitHub API
-        puts e
-        STDOUT.puts "ERROR: The repository '#{repo_name}' does not exist or is not publically accessible on GitHub."
-        exit
-    end
+  puts "ERROR: The plugin in the repository '#{repo_name}' does not have a manifest.json file."
+  puts "\tWe suggest that you update your plugin to contain a valid manifest.json file before adding it to the plugin-directory."
+  puts "\tSee Sketch's requirements for plugin bundles: #{PLUGIN_BUNDLES_URL}"
+  prompt_continue
+  nil
 end
 
-def prompt_continue()
-    if !prompt_yes_no("Are you sure you want to continue?")
-        exit
-    end
+def prompt_continue
+  exit unless prompt_yes_no("Are you sure you want to continue?")
 end
 
 def prompt_yes_no(prompt)
-    STDOUT.puts prompt + " (y/n)"
-    input = STDIN.gets.strip
-    if input.downcase.start_with?('y')
-        return true
-    elsif input.downcase.start_with?('n')
-        return false
-    else
-        STDOUT.puts "ERROR: Respond with 'y' or 'n'."
-        return prompt_yes_no(prompt)
-    end
+  puts "#{prompt} (y/n)"
+  input = STDIN.gets.strip.downcase
+  return true if input.start_with?('y')
+  return false if input.start_with?('n')
+
+  puts "ERROR: Respond with 'y' or 'n'."
+  prompt_yes_no(prompt)
 end
 
-def save_json(plugin)
-    # Get current plugins
-    plugins = get_plugins_from_json
+def save_plugin(plugin)
+  plugins = get_plugins_from_json
+  existing = find_duplicate(plugin, plugins)
 
-    # Check for duplicates
-    existing_plugin_index = check_for_duplicates(plugin, plugins)
-
-    if existing_plugin_index >= 0
-        if prompt_yes_no("Would you like to update the existing plugin instead?")
-            plugins[existing_plugin_index] = plugin
-        else
-            exit
-        end
-    else
-        plugins << plugin
-    end
-
-    File.open("plugins.json","w") do |f|
-      f.write(JSON.pretty_generate(plugins, :indent => "  "))
-    end
-end
-
-def check_for_duplicates(plugin, plugins)
-  puts "Checking for duplicates for #{plugin}"
-  plugins.each_with_index do |saved_plugin, index|
-    plugin_name = plugin["name"] || plugin["title"]
-    plugin_owner = plugin["owner"] || plugin["author"]
-    saved_plugin_name = saved_plugin["name"] || saved_plugin["title"]
-    saved_plugin_owner = saved_plugin["owner"] || saved_plugin["author"]
-
-    puts "#{plugin_name} - #{plugin_owner}"
-    puts "#{saved_plugin_name} - #{saved_plugin_owner}"
-
-    if plugin_name.downcase == saved_plugin_name.downcase && plugin_owner.downcase == saved_plugin_owner.downcase
-      STDOUT.puts "ERROR: Found another plugin with the same owner & title."
-      return index
-    end
+  if existing
+    puts "ERROR: Found another plugin with the same owner & title."
+    exit unless prompt_yes_no("Would you like to update the existing plugin instead?")
+    existing.merge!(plugin)
+  else
+    plugins << plugin
   end
-  return -1
+
+  save_plugins plugins
+end
+
+def find_duplicate(plugin, plugins)
+  key = ->(entry) { [entry["name"] || entry["title"], entry["owner"] || entry["author"]].map { |part| part.to_s.downcase } }
+  plugins.find { |saved_plugin| key.call(saved_plugin) == key.call(plugin) }
 end
 
 desc "Print Star Ranking"
 task :stars do
-
   require 'octokit'
   client = Octokit::Client.new(:access_token => GITHUB_AUTH_TOKEN)
-  json_data = get_plugins_from_json
-  json_data.each do |plugin|
-    # Only check for last push date for plugins with a repo
-    if plugin['owner'] && plugin['name']
-      plugin_url = plugin['owner'] + "/" + plugin['name']
-      begin
-        repo = client.repo(plugin_url)
-        puts "#{repo.watchers},#{titlefy(plugin['name'])}"
-        # user = client.user(plugin['owner'])
-        # puts "— Plugin was updated at #{repo.pushed_at}"
-        # plugin['lastUpdated'] = repo.pushed_at
-      rescue Exception => e
-        puts "— Repo not available for #{plugin_url}"
-      end
 
-      # if plugin['name'] == plugin['title'] && plugin['title'] == nil
-      #   puts "— Plugin title is wrong, fixing"
-      #   plugin['title'] = titlefy(plugin['name'])
-      # end
+  github_plugins.each do |plugin|
+    plugin_url = plugin['owner'] + "/" + plugin['name']
+    begin
+      repo = client.repo(plugin_url)
+      puts "#{repo.watchers},#{titlefy(plugin['name'])}"
+    rescue StandardError
+      puts "— Repo not available for #{plugin_url}"
     end
   end
-
-  # File.open("plugins.json","w") do |f|
-  #   f.write(JSON.pretty_generate(json_data, :indent => "  "))
-  # end
-
-
 end
 
 desc "Default: generate README.md from plugin"

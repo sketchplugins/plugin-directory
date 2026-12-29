@@ -4,26 +4,16 @@ require 'octokit'
 require './lib/plugin-directory-utils'
 
 GITHUB_AUTH_TOKEN = `git config com.bohemiancoding.qa.token`.strip
-USERNAME = `git config github.user`.strip
-
-# TODO: add to Rakefile
 
 if ARGV[0].nil?
   puts "Usage: #{File.basename(__FILE__)} username/reponame"
   exit
 end
 
-# First, update the local repo to avoid conflicts later on
-# (use git-up if it's installed)
-if `which git-up`.empty?
-  `git pull --rebase`
-else
-  `git up`
-end
+system("git", "pull", "--rebase")
 
 plugin_url = ARGV[0]
 
-# Generate the new plugin hash
 owner = plugin_url.split("/")[0]
 name  = plugin_url.split("/")[1]
 
@@ -37,34 +27,29 @@ new_plugin = {
   :author => user.name || owner,
   :owner => owner,
   :name => name,
-  :lastUpdated => repo.updated_at
+  :lastUpdated => repo.pushed_at
 }
 
-# Load the JSON file with all the plugins
 file = File.read('plugins.json')
 json_data = JSON.parse(file)
 
-# make sure we're not adding an existing plugin
 existing_plugin = json_data.select{ |item| item['name'] == name && item['owner'] == owner }
 
 if existing_plugin.count == 0
-  # Add plugin & save file
   json_data.push(new_plugin)
 
   File.open("plugins.json","w") do |f|
     f.write(JSON.pretty_generate(json_data, :indent => "  "))
   end
 
-  puts "We now have #{json_data.length} plugins on the list"
-  system("git add plugins.json")
+  system("git", "add", "plugins.json")
   log_msg = "Added #{owner}/#{name}"
   if ARGV[1]
     log_msg += ". Closes ##{ARGV[1]}"
   end
-  system("git commit -m '#{log_msg}'")
+  system("git", "commit", "-m", log_msg)
 else
-  puts "Plugin was already on the list, so let's update it"
-  existing_plugin[0]
+  puts "Plugin was already on the list"
 end
 
 puts "We have #{json_data.length} plugins on the list"

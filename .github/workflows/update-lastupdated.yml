@@ -15,6 +15,7 @@ jobs:
     - name: Update lastUpdated
       run: |
         gem install octokit
+        ruby -Itest test/plugin-recency-test.rb
         rake lastUpdated
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
