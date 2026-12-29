@@ -25,16 +25,6 @@ def get_plugins_from_json
   JSON.parse(data)
 end
 
-def is_plugin_too_old? plugin
-  if plugin['lastUpdated']
-    last_update = Time.parse(plugin['lastUpdated'])
-    # If plugin is more than two years old, it is probably not maintained
-    return (Time.now - last_update) > 60_000_000
-  else
-    return false
-  end
-end
-
 desc "Clones all repositories to the 'clones' folder"
 task :clone do
   mkdir "clones" unless File.directory? "clones"
@@ -88,12 +78,6 @@ EOF
     url    = plugin['homepage'] || "https://github.com/#{owner.downcase}/#{name.downcase}"
     desc   = (plugin['description'] || "").strip
 
-
-    if is_plugin_too_old? plugin
-      puts "#{title} is too old, lastUpdated: #{plugin['lastUpdated']}"
-      next
-    end
-
     if plugin['hidden'] == true
       next
     end
@@ -108,11 +92,7 @@ EOF
   output << "\n\n## Sorted by last update (newest on top)\n\n"
 
   # plugins.reject { |k| k["lastUpdated"] == nil }.sort_by { |k| Date.parse(k["lastUpdated"]).strftime("%s").to_i }.reverse.each do |plugin|
-  plugins.reject { |k| k["lastUpdated"] == nil }.sort_by { |k| Time.parse(k["lastUpdated"]) }.reverse.each do |plugin|
-    if is_plugin_too_old? plugin
-      next
-    end
-
+  plugins.sort_by { |k| k["lastUpdated"] ? Time.parse(k["lastUpdated"]) : Time.at(0) }.reverse.each do |plugin|
     if plugin['hidden'] == true
       next
     end
