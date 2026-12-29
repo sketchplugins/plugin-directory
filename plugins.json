@@ -8918,5 +8918,18 @@
     "lastUpdated": "2026-12-22 06:24:53 UTC",
     "lastUpdatedSource": "release",
     "lastPushedAt": "2026-12-22 06:24:53 UTC"
+  },
+  {
+    "title": "Home Dimensions",
+    "name": "home-dimensions",
+    "owner": "scodino",
+    "identifier": "com.homedimensions.sketch",
+    "version": "1.0.0",
+    "description": "Add measurements to floor plans. Click a wall, a room or a sofa and its real size appears next to it.",
+    "author": "Eduardo Scodino",
+    "homepage": "https://github.com/scodino/home-dimensions",
+    "appcast": "https://github.com/scodino/home-dimensions/releases/latest/download/appcast.json",
+    "icon": "https://raw.githubusercontent.com/scodino/home-dimensions/main/Home%20Dimensions.sketchplugin/Contents/Resources/icon.png",
+    "lastUpdated": "2026-12-29 23:54:47 UTC"
   }
 ]
