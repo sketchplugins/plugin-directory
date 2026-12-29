@@ -25,6 +25,15 @@ def get_plugins_from_json
   JSON.parse(data)
 end
 
+# Keep in sync with the cutoff on https://www.sketch.com/plugins/
+LISTING_CUTOFF = Time.utc(2020, 1, 1)
+
+def listed? plugin
+  return false if plugin['hidden'] == true || plugin['lastUpdated'].nil?
+
+  Time.parse(plugin['lastUpdated']) > LISTING_CUTOFF
+end
+
 desc "Clones all repositories to the 'clones' folder"
 task :clone do
   mkdir "clones" unless File.directory? "clones"
@@ -56,14 +65,16 @@ end
 desc "Generate README.md from plugins.json"
 task :readme do
 
-  plugins = get_plugins_from_json
+  plugins = get_plugins_from_json.select { |plugin| listed? plugin }
 
   output = <<EOF
 # Sketch Plugin Directory
 
 A list of Sketch plugins hosted at GitHub, in alphabetical order.
 
-**Note:** if you want to add yours, just send a pull request, or use [skpm](https://skpm.io) to develop it (skpm takes care of publishing automatically). Once your plugin is added here, it will appear on [the website](https://sketchapp.com/extensions/plugins) as soon as we make a new deploy (that can take anywhere from a few minutes to a few days)
+Plugins that haven’t been updated since before 2020 stay in `plugins.json`, but don’t appear here or on [the website](https://www.sketch.com/plugins/).
+
+**Note:** if you want to add yours, just send a pull request, or use [skpm](https://skpm.io) to develop it (skpm takes care of publishing automatically). Please [include an icon](CONTRIBUTING.md#add-an-icon). Once your plugin is added here, it will appear on [the website](https://www.sketch.com/plugins/) as soon as we make a new deploy (that can take anywhere from a few minutes to a few days)
 
 EOF
 
@@ -78,10 +89,6 @@ EOF
     url    = plugin['homepage'] || "https://github.com/#{owner.downcase}/#{name.downcase}"
     desc   = (plugin['description'] || "").strip
 
-    if plugin['hidden'] == true
-      next
-    end
-
     output << "- [#{title}](#{url}), by #{author}:"
     if !desc.empty?
       output << " #{desc}"
@@ -92,11 +99,7 @@ EOF
   output << "\n\n## Sorted by last update (newest on top)\n\n"
 
   # plugins.reject { |k| k["lastUpdated"] == nil }.sort_by { |k| Date.parse(k["lastUpdated"]).strftime("%s").to_i }.reverse.each do |plugin|
-  plugins.sort_by { |k| k["lastUpdated"] ? Time.parse(k["lastUpdated"]) : Time.at(0) }.reverse.each do |plugin|
-    if plugin['hidden'] == true
-      next
-    end
-
+  plugins.sort_by { |k| Time.parse(k["lastUpdated"]) }.reverse.each do |plugin|
     name   = plugin['name']
     title  = title_for plugin
     owner  = plugin['owner']
@@ -235,6 +238,7 @@ def prompt_inputs(defaults, has_github)
     plugin['description'] = prompt_item("Describe your plugin in 1-2 sentences", defaults["description"], true)
     plugin['homepage'] = prompt_item("Enter the homepage for your plugin", defaults["homepage"], !has_github)
     plugin['author'] = prompt_item("Enter your name", defaults["author"], false)
+    plugin['icon'] = prompt_item("Enter the https:// URL of a square PNG, JPEG, or WebP icon", defaults["icon"], false)
 
     # Filter out nil values
     plugin = plugin.select{|k,v| v != nil}
