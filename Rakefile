@@ -1,5 +1,3 @@
-#encoding: utf-8
-
 require 'json'
 require 'time'
 require "./lib/plugin-directory-utils"
@@ -14,7 +12,6 @@ end
 
 def fix_plugin_title plugin
   if (plugin['name'] == plugin['title'] && !(IGNORE.include? plugin['title'])) || plugin['title'] == nil
-    # puts "— #{plugin['name']} - #{plugin['title']}: Plugin title is wrong, fixing"
     plugin['title'] = titlefy(plugin['name'])
   end
 end
@@ -29,9 +26,17 @@ end
 LISTING_CUTOFF = Time.utc(2020, 1, 1)
 
 def listed? plugin
-  return false if plugin['hidden'] == true || plugin['lastUpdated'].nil?
+  plugin['lastUpdated'] && Time.parse(plugin['lastUpdated']) > LISTING_CUTOFF
+end
 
-  Time.parse(plugin['lastUpdated']) > LISTING_CUTOFF
+def readme_line plugin
+  name   = plugin['name']
+  owner  = plugin['owner']
+  author = plugin['author'] || owner
+  url    = plugin['homepage'] || "https://github.com/#{owner.downcase}/#{name.downcase}"
+  desc   = (plugin['description'] || "").strip
+
+  "- [#{title_for plugin}](#{url}), by #{author}:#{" #{desc}" unless desc.empty?}\n"
 end
 
 desc "Clones all repositories to the 'clones' folder"
@@ -64,7 +69,6 @@ end
 
 desc "Generate README.md from plugins.json"
 task :readme do
-
   plugins = get_plugins_from_json.select { |plugin| listed? plugin }
 
   output = <<EOF
@@ -79,38 +83,13 @@ Plugins that haven’t been updated since before 2020 stay in `plugins.json`, bu
 EOF
 
   plugins.sort_by { |k| [ (k["title"] ? k["title"].downcase : k["name"].downcase), (k["owner"] ? k["owner"].downcase : k["author"].downcase) ] }.each do |plugin|
-
-    # puts "Processing #{plugin}"
-
-    name   = plugin['name']
-    title  = title_for plugin
-    owner  = plugin['owner']
-    author = plugin['author'] || owner
-    url    = plugin['homepage'] || "https://github.com/#{owner.downcase}/#{name.downcase}"
-    desc   = (plugin['description'] || "").strip
-
-    output << "- [#{title}](#{url}), by #{author}:"
-    if !desc.empty?
-      output << " #{desc}"
-    end
-    output << "\n"
+    output << readme_line(plugin)
   end
 
   output << "\n\n## Sorted by last update (newest on top)\n\n"
 
-  # plugins.reject { |k| k["lastUpdated"] == nil }.sort_by { |k| Date.parse(k["lastUpdated"]).strftime("%s").to_i }.reverse.each do |plugin|
   plugins.sort_by { |k| Time.parse(k["lastUpdated"]) }.reverse.each do |plugin|
-    name   = plugin['name']
-    title  = title_for plugin
-    owner  = plugin['owner']
-    author = plugin['author'] || owner
-    url    = plugin['homepage'] || "https://github.com/#{owner.downcase}/#{name.downcase}"
-    desc   = (plugin['description'] || "").strip
-    output << "- [#{title}](#{url}), by #{author}:"
-    if !desc.empty?
-      output << " #{desc}"
-    end
-    output << "\n"
+    output << readme_line(plugin)
   end
 
   IO.write('README.md',output)
@@ -141,8 +120,7 @@ task :lastUpdated do
   json_data.each do |plugin|
     next unless plugin['owner'] && plugin['name']
 
-    repository = "#{plugin['owner']}/#{plugin['name']}"
-    repository_metadata = metadata[repository]
+    repository_metadata = metadata["#{plugin['owner']}/#{plugin['name']}"]
     next unless repository_metadata
 
     updated += 1 if updater.update(plugin, repository_metadata)
@@ -168,11 +146,9 @@ task :interactive do
     begin
         plugin = prompt_for_plugin()
 
-        # Save JSON
         save_json(plugin)
         STDOUT.puts "plugins.json saved."
 
-        # Create readme
         Rake::Task["readme"].invoke
         STDOUT.puts "README.md updated."
 
@@ -200,19 +176,15 @@ def prompt_gh_plugin()
     if owner && name
         STDOUT.puts "Repository owner: '#{owner}', name: '#{name}'"
 
-        # Get info from GitHub
         gh_defaults = get_gh_defaults(owner, name)
 
         # Use branch to get manifest.json, but don't include in final saved JSON
         branch = gh_defaults.delete("branch")
 
-        # Get info from manifest.json file hosted on Git?Hub
         manifest_defaults = get_manifest_defaults(owner, name, branch)
 
-        # Combine info into default values
         defaults = gh_defaults.merge(manifest_defaults)
 
-        # Prompt for plugin
         return prompt_inputs(defaults, true)
     else
         STDOUT.puts "ERROR: '#{input}' is not a valid GitHub repository."
@@ -232,10 +204,8 @@ def prompt_inputs(defaults, has_github)
     plugin['author'] = prompt_item("Enter your name", defaults["author"], false)
     plugin['icon'] = prompt_item("Enter the https:// URL of a square PNG, JPEG, or WebP icon", defaults["icon"], false)
 
-    # Filter out nil values
     plugin = plugin.select{|k,v| v != nil}
 
-    # Get string representation of plugin options
     str = plugin.map{|k,v| "\t#{k}: #{v}"}.join("\n")
 
     STDOUT.puts "Your plugin:\n" + str
@@ -419,7 +389,6 @@ def get_manifest_content(owner, name, branch)
     rescue SystemExit, Interrupt # Allow for interrupt to leave script
         exit
     rescue # Error contacting GitHub API
-        puts e
         STDOUT.puts "ERROR: The repository '#{repo_name}' does not exist or is not publically accessible on GitHub."
         exit
     end
@@ -445,10 +414,8 @@ def prompt_yes_no(prompt)
 end
 
 def save_json(plugin)
-    # Get current plugins
     plugins = get_plugins_from_json
 
-    # Check for duplicates
     existing_plugin_index = check_for_duplicates(plugin, plugins)
 
     if existing_plugin_index >= 0
@@ -467,15 +434,11 @@ def save_json(plugin)
 end
 
 def check_for_duplicates(plugin, plugins)
-  puts "Checking for duplicates for #{plugin}"
   plugins.each_with_index do |saved_plugin, index|
     plugin_name = plugin["name"] || plugin["title"]
     plugin_owner = plugin["owner"] || plugin["author"]
     saved_plugin_name = saved_plugin["name"] || saved_plugin["title"]
     saved_plugin_owner = saved_plugin["owner"] || saved_plugin["author"]
-
-    puts "#{plugin_name} - #{plugin_owner}"
-    puts "#{saved_plugin_name} - #{saved_plugin_owner}"
 
     if plugin_name.downcase == saved_plugin_name.downcase && plugin_owner.downcase == saved_plugin_owner.downcase
       STDOUT.puts "ERROR: Found another plugin with the same owner & title."
@@ -487,36 +450,20 @@ end
 
 desc "Print Star Ranking"
 task :stars do
-
   require 'octokit'
   client = Octokit::Client.new(:access_token => GITHUB_AUTH_TOKEN)
-  json_data = get_plugins_from_json
-  json_data.each do |plugin|
-    # Only check for last push date for plugins with a repo
-    if plugin['owner'] && plugin['name']
-      plugin_url = plugin['owner'] + "/" + plugin['name']
-      begin
-        repo = client.repo(plugin_url)
-        puts "#{repo.watchers},#{titlefy(plugin['name'])}"
-        # user = client.user(plugin['owner'])
-        # puts "— Plugin was updated at #{repo.pushed_at}"
-        # plugin['lastUpdated'] = repo.pushed_at
-      rescue Exception => e
-        puts "— Repo not available for #{plugin_url}"
-      end
 
-      # if plugin['name'] == plugin['title'] && plugin['title'] == nil
-      #   puts "— Plugin title is wrong, fixing"
-      #   plugin['title'] = titlefy(plugin['name'])
-      # end
+  get_plugins_from_json.each do |plugin|
+    next unless plugin['owner'] && plugin['name']
+
+    plugin_url = plugin['owner'] + "/" + plugin['name']
+    begin
+      repo = client.repo(plugin_url)
+      puts "#{repo.watchers},#{titlefy(plugin['name'])}"
+    rescue StandardError
+      puts "— Repo not available for #{plugin_url}"
     end
   end
-
-  # File.open("plugins.json","w") do |f|
-  #   f.write(JSON.pretty_generate(json_data, :indent => "  "))
-  # end
-
-
 end
 
 desc "Default: generate README.md from plugin"

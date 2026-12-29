@@ -23,7 +23,6 @@ end
 
 plugin_url = ARGV[0]
 
-# Generate the new plugin hash
 owner = plugin_url.split("/")[0]
 name  = plugin_url.split("/")[1]
 
@@ -40,15 +39,12 @@ new_plugin = {
   :lastUpdated => repo.updated_at
 }
 
-# Load the JSON file with all the plugins
 file = File.read('plugins.json')
 json_data = JSON.parse(file)
 
-# make sure we're not adding an existing plugin
 existing_plugin = json_data.select{ |item| item['name'] == name && item['owner'] == owner }
 
 if existing_plugin.count == 0
-  # Add plugin & save file
   json_data.push(new_plugin)
 
   File.open("plugins.json","w") do |f|

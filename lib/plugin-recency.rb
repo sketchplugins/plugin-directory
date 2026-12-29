@@ -1,5 +1,3 @@
-# encoding: utf-8
-
 require 'json'
 require 'net/http'
 require 'rexml/document'
@@ -32,16 +30,15 @@ module PluginDirectory
                 isDraft
                 isPrerelease
                 publishedAt
-                url
                 releaseAssets(first: 20) {
-                  nodes { name downloadUrl }
+                  nodes { name }
                 }
               }
             }
           GRAPHQL
         end.join("\n")
 
-        response = post_graphql("query {\n#{query_fields}\nrateLimit { cost remaining resetAt }\n}")
+        response = post_graphql("query {\n#{query_fields}\n}")
         data = response.fetch('data', {})
 
         batch.each_with_index do |(owner, name), index|
@@ -84,6 +81,7 @@ module PluginDirectory
     ROOT_DOCUMENTATION = /\A(?:readme|license|contributing|code_of_conduct)(?:\..*)?\z/i
     DOCUMENTATION_DIRECTORIES = %r{\A(?:\.github|docs)/}i
     DISTRIBUTABLE_ASSET = /(?:\.sketchplugin|\.zip)\z/i
+    DATE_FIELDS = %w[pubDate date updated published published_at releaseDate].freeze
 
     def initialize(github_client:, appcast_loader: nil)
       @github_client = github_client
@@ -108,7 +106,7 @@ module PluginDirectory
       code = code_candidate(repository, appcast[:path], appcast[:has_items])
       candidates << code if code
 
-      latest = candidates.compact.max_by { |candidate| candidate[:date] }
+      latest = candidates.max_by { |candidate| candidate[:date] }
       if appcast[:failed] && newer_appcast_date?(plugin, latest)
         latest = nil
       end
@@ -171,8 +169,8 @@ module PluginDirectory
     def code_candidate(repository, appcast_path, appcast_has_items)
       commits = @github_client.commits(repository, per_page: MAX_COMMIT_SCAN)
       commits.each do |commit|
-        detail = @github_client.commit(repository, commit_sha(commit))
-        files = Array(value(detail, :files)).map { |file| value(file, :filename).to_s }
+        detail = @github_client.commit(repository, commit[:sha])
+        files = Array(detail[:files]).map { |file| file[:filename].to_s }
         next unless meaningful_files?(files, appcast_path, appcast_has_items)
 
         date = commit_date(commit)
@@ -204,7 +202,7 @@ module PluginDirectory
       document = REXML::Document.new(stripped)
       items = REXML::XPath.match(document, '//item')
       dates = items.flat_map do |item|
-        %w[pubDate date updated published published_at releaseDate].map do |field|
+        DATE_FIELDS.map do |field|
           element = item.elements[field]
           parse_time(element.text) if element
         end
@@ -222,7 +220,7 @@ module PluginDirectory
       dates = entries.flat_map do |entry|
         next [] unless entry.is_a?(Hash)
 
-        %w[pubDate date updated published published_at releaseDate].map { |field| parse_time(entry[field]) }
+        DATE_FIELDS.map { |field| parse_time(entry[field]) }
       end.compact
       { has_items: !entries.empty?, dates: dates }
     end
@@ -254,20 +252,8 @@ module PluginDirectory
       raise "Appcast request failed with HTTP #{response.code}"
     end
 
-    def value(object, key)
-      return object[key] || object[key.to_s] if object.is_a?(Hash)
-
-      object.public_send(key) if object.respond_to?(key)
-    end
-
-    def commit_sha(commit)
-      value(commit, :sha)
-    end
-
     def commit_date(commit)
-      commit_data = value(commit, :commit)
-      committer = value(commit_data, :committer)
-      parse_time(value(committer, :date))
+      parse_time(commit.dig(:commit, :committer, :date))
     end
 
     def parse_time(value)

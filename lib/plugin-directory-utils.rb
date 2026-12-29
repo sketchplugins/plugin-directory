@@ -12,7 +12,6 @@ def titlefy string
     return string
   end
 
-  # puts "Words: #{s}"
   s.map do |word|
     word_lowercase = word.downcase
     if IGNORE.include?(word)
@@ -24,6 +23,5 @@ def titlefy string
     end
   end
   title = s.join(' ')
-  # puts title
   return title
 end
