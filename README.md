@@ -133,6 +133,7 @@ Plugins that haven’t been updated since before 2020 stay in `plugins.json`, bu
 - [Handy Menu](https://github.com/sergeishere/HandyMenu-SketchPlugin), by Sergey Dmitriev: Gives quick access to your plugins through context menu
 - [Helpify](https://github.com/Luckyfoxdesign/helpify), by Lucky Fox Design: Plugin with simple actions: Generate random numbers
 - [helpweb](https://github.com/mybenmao/sketch-helpweb), by caorukang: web html css image
+- [Home Dimensions](https://github.com/scodino/home-dimensions), by Eduardo Scodino: Add measurements to floor plans. Click a wall, a room or a sofa and its real size appears next to it.
 - [How Many Artboards?](https://github.com/eaugustine/how-many-artboards), by Erica Augustine: A Sketch plugin for counting the number of artboards in your file or on your page
 - [Hs Plugin](https://github.com/Weibotaoa/Weibotaoa), by 韦博韬: sketch插件
 - [IcanIcon](https://github.com/Sugarcode-Team/icanicon-live-sketch-plugin), by Sugarcode: icanicon.io allows you to keep your icon libraries in sync with your Design System.
@@ -385,6 +386,7 @@ Plugins that haven’t been updated since before 2020 stay in `plugins.json`, bu
 
 ## Sorted by last update (newest on top)
 
+- [Home Dimensions](https://github.com/scodino/home-dimensions), by Eduardo Scodino: Add measurements to floor plans. Click a wall, a room or a sofa and its real size appears next to it.
 - [Soaring Symbols](https://github.com/soaring-symbols/sketch), by Anh Thang Bui: Search airlines and alliances by name or code and insert their logos, icons and tails as vector layers, with monochrome marks in any color.
 - [Sketch to Icon Composer](https://github.com/yoshi2ys/sketch-to-icon-composer), by yoshi2ys: Copy iOS and macOS icon layers for Apple's Icon Composer
 - [UI Color Palette /one・wcag Color Palette Manager for Apps & Websites](https://uicp.ylb.lt/website-download), by Aurélien Grimaud: Color Palettes that meet WCAG Guidelines and Operations
