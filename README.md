@@ -18,6 +18,7 @@ Plugins that haven’t been updated since before 2020 stay in `plugins.json`, bu
 - [Annotations](https://github.com/BaguetteEngineering/annotations-sketch-plugin), by Baguette Engineering: Hide/show layer groups named 'Annotations'.
 - [App Icons Finder](https://www.uwarp.design/logo-hunter), by Uwarp: Search the App Store and insert official app icons as PNG.
 - [Appalette](https://github.com/carlosarturo28/appalette), by Carlos Navarro: A Sketch plugin that let you find the color palette of (almost) any App.
+- [Applaunchflow Store Screenshots](https://github.com/ynnickw/applaunchflow-sketch), by AppLaunchFlow: Frame a portrait layer on a new App Store or Google Play canvas without uploading your design.
 - [ArrangeIt](https://leohans.gumroad.com/l/arrangeit), by Leonardo Hancevich: Arrange page-level layers by name
 - [Artboard History](https://github.com/jan-patrick/sketch_artboard-history), by Jan Schneider: A Sketch plugin to switch faster between your latest artboards.
 - [Artboard Manager](https://github.com/bomberstudios/artboard-manager#readme), by Ale Muñoz: Because moving artboards manually is *so* 2016.
@@ -386,6 +387,7 @@ Plugins that haven’t been updated since before 2020 stay in `plugins.json`, bu
 
 ## Sorted by last update (newest on top)
 
+- [Applaunchflow Store Screenshots](https://github.com/ynnickw/applaunchflow-sketch), by AppLaunchFlow: Frame a portrait layer on a new App Store or Google Play canvas without uploading your design.
 - [Home Dimensions](https://github.com/scodino/home-dimensions), by Eduardo Scodino: Add measurements to floor plans. Click a wall, a room or a sofa and its real size appears next to it.
 - [Soaring Symbols](https://github.com/soaring-symbols/sketch), by Anh Thang Bui: Search airlines and alliances by name or code and insert their logos, icons and tails as vector layers, with monochrome marks in any color.
 - [Sketch to Icon Composer](https://github.com/yoshi2ys/sketch-to-icon-composer), by yoshi2ys: Copy iOS and macOS icon layers for Apple's Icon Composer
